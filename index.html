@@ -1,738 +1,272 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="XH-OlVmaCAXTHNgvuSKs7YBpsB6Feyr96xJnFofQtgE" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bora App — Entregas, Viagens e Reservas na Guarda | Descarrega Grátis</title>
-<meta name="description" content="O Bora App junta restaurantes, supermercados, farmácias, viagens, limpeza doméstica, reservas, encomendas, compras e favores num só sítio. Descarrega grátis e recebe tudo na Guarda em minutos.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bora — Entregas e serviços na Guarda</title>
+<meta name="description" content="Comida, compras do mercado, farmácia, limpeza e favores na Guarda, numa app só. 27 lojas, mais de 60 mil produtos e entrega desde 2,50 €.">
 <link rel="canonical" href="https://boraguarda.com/">
-
-<!-- Open Graph -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bora App">
-<meta property="og:title" content="Bora App — Entregas, Viagens e Reservas na Guarda">
-<meta property="og:description" content="Tudo o que precisas, num só toque: restaurantes, supermercados, farmácia, viagens, limpeza, reservas, encomendas e favores na Guarda.">
-<meta property="og:image" content="https://boraguarda.com/assets/img/og-image.png">
-<meta property="og:url" content="https://boraguarda.com/">
-<meta property="og:locale" content="pt_PT">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bora App — Entregas, Viagens e Reservas na Guarda">
-<meta name="twitter:description" content="Tudo o que precisas, num só toque. Descarrega o Bora App grátis.">
-<meta name="twitter:image" content="https://boraguarda.com/assets/img/og-image.png">
-
-<!-- Favicons -->
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#16A34A">
-
-<!-- Fonts -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Bora — Entregas e serviços na Guarda">
+<meta property="og:description" content="Comida, compras do mercado, farmácia, limpeza e favores na Guarda, numa app só. 27 lojas, mais de 60 mil produtos e entrega desde 2,50 €.">
+<meta property="og:url" content="https://boraguarda.com/">
+<meta property="og:image" content="https://boraguarda.com/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Preload da 1ª cena cinematográfica (só a C1 é prioritária) -->
-<link rel="preload" as="image" href="assets/cinema/c1_guarda_dawn.webp" fetchpriority="high">
-
-<!-- Tailwind (Play CDN, sem build step) -->
-<script src="https://cdn.tailwindcss.com"></script>
-
-<!-- GSAP (animações de scroll) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-<link rel="stylesheet" href="assets/css/custom.css">
-
-<!-- Selos das lojas (bloco "Descarrega o Bora agora", 15/10/2026): no iPhone a App Store
-     vem primeiro e maior, no Android a Google Play; no computador e sem JS ficam iguais. -->
-<script>
-(function () {
-  try {
-    var u = navigator.userAgent || '', d = 'outro';
-    if (/android/i.test(u)) d = 'android';
-    else if (/iphone|ipad|ipod/i.test(u) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) d = 'ios';
-    document.documentElement.setAttribute('data-aparelho', d);
-  } catch (e) {}
-})();
-</script>
-<style>
-  .selo-loja img { height: 56px; width: auto; display: block; }
-  html[data-aparelho="ios"] .selo-ios, html[data-aparelho="android"] .selo-android { order: -1; }
-  html[data-aparelho="ios"] .selo-ios img, html[data-aparelho="android"] .selo-android img { height: 60px; }
-  html[data-aparelho="ios"] .selo-android img, html[data-aparelho="android"] .selo-ios img { height: 44px; }
-</style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "Bora App",
-  "operatingSystem": "ANDROID, IOS",
-  "applicationCategory": "LifestyleApplication",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "url": "https://www.boraguarda.com/baixar",
-  "areaServed": {
-    "@type": "City",
-    "name": "Guarda, Portugal"
-  }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Bora App",
-  "url": "https://boraguarda.com",
-  "logo": "https://boraguarda.com/assets/img/bora_logo.png",
-  "areaServed": "Guarda, Portugal"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "LocalBusiness",
-  "name": "Bora App",
-  "description": "Super-app local da Guarda: entregas, viagens, limpeza doméstica, reservas e favores, tudo num só sítio.",
-  "url": "https://boraguarda.com/",
-  "email": "suporte@boraguarda.com",
-  "areaServed": { "@type": "City", "name": "Guarda", "addressCountry": "PT" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Guarda", "addressRegion": "Guarda", "addressCountry": "PT" },
-  "priceRange": "€€",
-  "image": "https://boraguarda.com/assets/img/og-image.png"
-}
-</script>
+<link rel="stylesheet" href="assets/novo/bora.css?v=20261127">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Bora","url":"https://boraguarda.com/","logo":"https://boraguarda.com/assets/img/apple-touch-icon.png","areaServed":"Guarda, Portugal","email":"suporte@boraguarda.com","telephone":"+351937501673","sameAs":["https://apps.apple.com/pt/app/bora-entregas-e-servicos/id6809954739","https://play.google.com/store/apps/details?id=pt.boraapp.bora"]}</script>
+<link rel="preload" as="image" href="assets/novo/guarda.webp">
 </head>
-<body class="text-gray-800">
-
-<!-- HEADER -->
-<header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2">
-      <img src="assets/img/bora_logo.png" alt="Bora App" class="h-9 w-auto" width="1376" height="768">
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
-      <a href="index.html#inicio" class="hover:text-[#16A34A] transition">Início</a>
-      <a href="index.html#categorias" class="hover:text-[#16A34A] transition">Categorias</a>
-      <a href="index.html#como-funciona" class="hover:text-[#16A34A] transition">Como Funciona</a>
-      <a href="parceiros.html" class="hover:text-[#16A34A] transition">Parceiros</a>
-      <a href="estafetas.html" class="hover:text-[#16A34A] transition">Estafetas</a>
-      <a href="faq.html" class="hover:text-[#16A34A] transition">FAQ</a>
-      <a href="trabalhos.html" class="hover:text-[#16A34A] transition">Trabalhos</a>
-      <a href="https://app.boraguarda.com" class="text-gray-500 hover:text-[#16A34A] transition">Entrar</a>
-    </nav>
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- CTA principal — nunca escondido, nem a 390px: é o que a pessoa vê
-           no segundo em que abre o site. -->
-      <!-- AS DUAS PORTAS, do mesmo tamanho. No telemovel vivem na barra
-           colada ao fundo (.portas-fixas), que e onde ficam mesmo iguais.
-           Verde #15803D e nao #16A34A: branco sobre #16A34A da 3.3:1 e o
-           minimo e 4.5. O verde da marca fica nos acentos. (2026-08-29) -->
-      <a href="https://app.boraguarda.com" target="_blank" rel="noopener"
-         class="topo-porta-web inline-flex items-center justify-center gap-1.5 bg-[#15803D] hover:bg-[#166534] text-white font-bold text-sm sm:text-base px-4 sm:px-5 min-h-[44px] rounded-full transition shadow-md shadow-green-900/25 whitespace-nowrap">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pedir pelo site
-      </a>
-      <a href="https://www.boraguarda.com/baixar?de=site-inicio" target="_blank" rel="noopener"
-         class="hidden lg:inline-flex items-center justify-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-[#431407] font-bold text-sm sm:text-base px-4 sm:px-5 min-h-[44px] rounded-full transition whitespace-nowrap">
-        <i data-lucide="download" class="w-4 h-4"></i> Descarregar a app
-      </a>
-      <button id="menu-btn" class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-1" aria-label="Abrir menu">
-        <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+<body>
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html" aria-label="Bora, início"><img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290"></a>
+    <nav class="nav" aria-label="Principal"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a></nav>
+    <div class="topo-acoes">
+      <a class="btn btn-site" href="https://app.boraguarda.com">Pedir pelo site</a>
+      <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-topo">Descarregar</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
-
-<!-- MOBILE DRAWER -->
-<div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-40 md:hidden"></div>
-<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-xl md:hidden flex flex-col p-6">
-  <div class="flex justify-end">
-    <button id="drawer-close" aria-label="Fechar menu" class="inline-flex items-center justify-center w-11 h-11 -mr-2"><i data-lucide="x" class="w-6 h-6"></i></button>
+<div class="gaveta" id="gaveta"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a><a href="https://app.boraguarda.com">Pedir pelo site</a></div>
+<main id="inicio">
+<section class="heroi" aria-labelledby="titulo">
+  <img class="heroi-foto" src="assets/novo/guarda.webp" alt="" width="1376" height="768" fetchpriority="high">
+  <div class="wrap">
+    <div>
+      <p class="selo e" style="--d:0ms"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg>Feito na Guarda, para a Guarda</p>
+      <h1 id="titulo" class="e" style="--d:40ms;--y:18px">A Guarda inteira, à tua porta.</h1>
+      <p class="sub e" style="--d:130ms">Comida, compras do mercado, farmácia, limpeza e favores. Pedes numa app só e quem leva é gente da cidade.</p>
+      <div class="e" style="--d:200ms" data-marco-topo data-portas-topo><div class="portas">
+  <div class="porta"><a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-heroi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>Descarregar a app</a><small>Grátis no iPhone e no Android</small></div>
+  <div class="porta"><a class="btn btn-claro" href="https://app.boraguarda.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Pedir pelo site</a><small>No computador, sem instalar nada</small></div>
+</div></div>
+      <p class="bemvindo e" style="--d:240ms">Primeiro pedido? Usa o código <b>BEMVINDO</b> e ganhas 5 € para estrear.</p>
+    </div>
+    <div class="demo e-demo" aria-label="O início da app Bora, para experimentar">
+      <div class="telemovel">
+        <div class="ilha"></div>
+        <div class="ecra">
+          <div class="ecra-topo"><span>9:41</span><span>Bora</span></div>
+          <div class="vistas" id="vistas">
+            <section class="v v-inicio on" data-v="inicio">
+              <div class="app-bar"><div><b>Olá!</b><small>O que precisas hoje?</small></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div>
+              <div class="app-corpo">
+                <div class="app-morada"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z"/></svg><div><span>Entrega em</span> <b>Guarda</b></div></div>
+                <div class="app-busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>O que queres pedir hoje?</div>
+                <button class="app-amigo" id="appAmigo"><img src="assets/novo/amigo-alegre.webp" alt="" width="200" height="249">Ajuda-me a escolher</button>
+                <div class="app-grelha"><button class="app-t amigo" data-k="amigo" aria-label="Amigo"><img src="assets/novo/amigo-icone.webp" alt="" width="200" height="200"><span>Amigo</span></button><button class="app-t" data-k="boom" aria-label="Restaurantes"><img src="assets/novo/cat-restaurantes.webp" alt="" width="200" height="200"><span class="longo">Restaurantes</span></button><button class="app-t" data-k="mercado" aria-label="Supermercados"><img src="assets/novo/cat-supermercados.webp" alt="" width="200" height="200"><span class="longo">Supermercados</span></button><button class="app-t" data-k="farmacia" aria-label="Farmácia"><img src="assets/novo/cat-farmacia.webp" alt="" width="200" height="200"><span>Farmácia</span></button><button class="app-t" data-k="i-lojas" aria-label="Lojas"><img src="assets/novo/cat-lojas.webp" alt="" width="200" height="200"><span>Lojas</span></button><button class="app-t" data-k="i-encomenda" aria-label="Enviar Encomenda"><img src="assets/novo/cat-encomenda.webp" alt="" width="200" height="200"><span>Enviar
+Encomenda</span></button><button class="app-t" data-k="i-compras" aria-label="Levar Compras"><img src="assets/novo/cat-compras.webp" alt="" width="200" height="200"><span>Levar
+Compras</span></button><button class="app-t" data-k="i-favores" aria-label="Favores"><img src="assets/novo/cat-favores.webp" alt="" width="200" height="200"><span>Favores</span></button><button class="app-t" data-k="i-mesa" aria-label="Reservar Mesa"><img src="assets/novo/cat-reservar_mesa.webp" alt="" width="200" height="200"><span>Reservar
+Mesa</span></button><button class="app-t" data-k="i-beleza" aria-label="Beleza"><img src="assets/novo/cat-beleza.webp" alt="" width="200" height="200"><span>Beleza</span></button><button class="app-t" data-k="limpeza" aria-label="Limpeza"><img src="assets/novo/cat-limpeza.webp" alt="" width="200" height="200"><span>Limpeza</span></button><button class="app-t" data-k="i-casa" aria-label="Casa e Manutenção"><img src="assets/novo/cat-casa.webp" alt="" width="200" height="200"><span>Casa e
+Manutenção</span></button><button class="app-t" data-k="i-festas" aria-label="Festas"><img src="assets/novo/cat-festas.webp" alt="" width="200" height="200"><span>Festas</span></button><button class="app-t" data-k="goola" aria-label="Sobremesas"><img src="assets/novo/cat-sobremesas.webp" alt="" width="200" height="200"><span>Sobremesas</span></button><button class="app-t" data-k="i-lavagem" aria-label="Lavagem Auto"><img src="assets/novo/cat-lavagem_auto.webp" alt="" width="200" height="200"><span class="longo">Lavagem Auto</span></button><button class="app-t" data-k="i-online" aria-label="Loja Online"><img src="assets/novo/cat-lojas.webp" alt="" width="200" height="200"><span>Loja Online</span></button></div>
+              </div>
+              <button class="app-fab" id="appFab" aria-label="Ajuda">?</button>
+            </section>
+            <section class="v v-info" data-v="info">
+              <div class="info"><button class="voltar" id="infoVoltar">← Voltar ao início</button><img id="infoImg" src="assets/novo/cat-favores.webp" alt="" width="200" height="200"><b id="infoNome">Favores</b><p id="infoTxt"></p><span class="preco" id="infoPreco"></span><a id="infoLink" href="https://app.boraguarda.com">Abrir na app</a></div>
+            </section>
+            <section class="v v-loja" data-v="loja">
+              <div class="v-cab loja-cab"><img id="lojaLogo" src="assets/novo/logo-boom.webp" alt="" width="240" height="240"><div><b id="lojaNome">Boom! Burger</b><small id="lojaSub">Hambúrgueres artesanais</small></div></div>
+              <div class="itens" id="itens"></div>
+              <p class="entrega-linha" id="entregaLinha"></p>
+              <div class="carrinho" id="carrinho"><span class="carrinho-n" id="carrinhoN"></span><span>Ver carrinho</span></div>
+            </section>
+            <section class="v v-pagar" data-v="pagar">
+              <div class="v-cab"><small id="pagarLoja"></small><b>Como queres pagar?</b></div>
+              <div class="pagar"><div class="opcao" data-op="cartao"><i></i>Cartão</div><div class="opcao" data-op="mbway"><i></i>MB Way</div><div class="opcao" data-op="dinheiro"><i></i>Dinheiro à porta</div></div>
+              <div class="confirmar" id="confirmar">Confirmar pedido</div>
+            </section>
+            <section class="v v-mapa" data-v="mapa">
+              <div class="mapa"><svg viewBox="0 0 300 440" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="300" height="440" fill="#EEF1EC"/><g fill="#dfe6df"><rect x="8" y="8" width="42" height="92" rx="10"/><rect x="8" y="120" width="42" height="70" rx="10"/><rect x="8" y="210" width="42" height="70" rx="10"/><rect x="8" y="300" width="42" height="132" rx="10"/><rect x="70" y="8" width="70" height="92" rx="10"/><rect x="70" y="210" width="70" height="70" rx="10"/><rect x="70" y="300" width="70" height="132" rx="10"/><rect x="160" y="8" width="70" height="92" rx="10"/><rect x="160" y="120" width="70" height="70" rx="10"/><rect x="160" y="210" width="70" height="70" rx="10"/><rect x="160" y="300" width="70" height="132" rx="10"/><rect x="250" y="8" width="42" height="92" rx="10"/><rect x="250" y="120" width="42" height="70" rx="10"/><rect x="250" y="210" width="42" height="70" rx="10"/><rect x="250" y="300" width="42" height="132" rx="10"/></g><rect x="70" y="120" width="70" height="70" rx="10" fill="#cfe3d4"/><text x="105" y="160" text-anchor="middle" font-size="13" font-weight="700" fill="#4A5A52" font-family="Inter,sans-serif">Sé</text><path d="M60 70 V200 H150 V290 H240 V372" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".22"/><path id="rotaFeita" d="M60 70 V200 H150 V290 H240 V372" fill="none" stroke="#16A34A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(60 70)"><circle r="17" fill="#fff" stroke="#16A34A" stroke-width="3"/><image id="mapaLogo" href="assets/novo/logo-boom.webp" x="-12" y="-12" width="24" height="24"/></g><g transform="translate(240 372)"><circle r="17" fill="#F97316"/><path d="M-8 1 0-7 8 1v8h-5V3h-6v6h-5Z" fill="#fff"/></g><g id="estafeta"><circle r="12" fill="#16A34A" stroke="#fff" stroke-width="3"/><circle r="4.5" fill="#fff"/></g></svg></div>
+              <div class="estado" id="estado" aria-live="polite"></div>
+            </section>
+            <section class="v v-fim" data-v="fim">
+              <div class="fim">
+                <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#E8F6EC"/><path class="visto" d="M27 43l10 10 20-21" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <b id="fimTitulo">Chegou.</b>
+                <p>Cada pedido dá tokens para descontar no próximo.</p>
+                <a id="fimLink" href="https://app.boraguarda.com">Pedir de verdade</a>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div class="fichas" id="fichas" role="group" aria-label="Escolhe um pedido de exemplo">
+        <button class="ficha" data-c="boom" aria-pressed="false"><img src="assets/novo/logo-boom.webp" alt="" width="32" height="32">Hambúrguer</button>
+        <button class="ficha" data-c="goola" aria-pressed="false"><img src="assets/novo/logo-goola.webp" alt="" width="32" height="32">Açaí</button>
+        <button class="ficha" data-c="mercado" aria-pressed="false"><img src="assets/novo/cat-supermercados.webp" alt="" width="32" height="32">Compras</button>
+        <button class="ficha" data-c="farmacia" aria-pressed="false"><img src="assets/novo/logo-farmacia-se.webp" alt="" width="32" height="32">Farmácia</button>
+        <button class="ficha" data-c="limpeza" aria-pressed="false"><img src="assets/novo/cat-limpeza.webp" alt="" width="32" height="32">Limpeza</button>
+      </div>
+      <div class="demo-rodape">
+        <span>Toca num pedido ou numa categoria da app.</span>
+        <button class="som" data-som aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span data-som-txt>Som ligado</span></button>
+      </div>
+    </div>
   </div>
-  <nav class="flex flex-col gap-6 mt-8 text-lg font-medium text-gray-800">
-    <a href="index.html#inicio">Início</a>
-    <a href="index.html#categorias">Categorias</a>
-    <a href="index.html#como-funciona">Como Funciona</a>
-    <a href="parceiros.html">Parceiros</a>
-    <a href="estafetas.html">Estafetas</a>
-    <a href="faq.html">FAQ</a>
-    <a href="trabalhos.html">Trabalhos</a>
-    <a href="orcamento.html">Pedir orcamento</a>
-    <a href="https://app.boraguarda.com" class="text-gray-500">Entrar</a>
-    <!-- As duas portas, do mesmo tamanho. Nenhuma e secundaria. -->
-    <a href="https://app.boraguarda.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#15803D] text-white font-bold px-5 py-3 min-h-[52px] rounded-full mt-2">🛍️ Pedir pelo site</a>
-    <a href="https://www.boraguarda.com/baixar?de=site-inicio" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#F97316] text-[#431407] font-bold px-5 py-3 min-h-[52px] rounded-full">📲 Descarregar a app</a>
-  </nav>
+</section>
+
+<section class="factos" aria-label="O Bora em números">
+  <div class="wrap"><ul>
+    <li><b>27 lojas</b><span>restaurantes, mercados, farmácias e lojas</span></li>
+    <li><b>+60 mil</b><span>produtos com o preço à vista</span></li>
+    <li><b>2,50 €</b><span>entrega até 4 km</span></li>
+    <li><b>3 formas</b><span>cartão, MB Way ou dinheiro</span></li>
+  </ul></div>
+</section>
+
+<section class="band amigo-banda" id="amigo" aria-labelledby="t-amigo">
+  <div class="wrap amigo">
+    <div class="amigo-cara">
+      <div class="rosto rosto-flutua" aria-hidden="true">
+        <img data-r="alegre" src="assets/novo/amigo-alegre.webp" alt="" width="200" height="249">
+        <img data-r="a-falar" src="assets/novo/amigo-a-falar.webp" alt="" width="200" height="249" style="opacity:0">
+        <img data-r="pensativo" src="assets/novo/amigo-pensativo.webp" alt="" width="200" height="249" style="opacity:0">
+        <img data-r="surpreso" src="assets/novo/amigo-surpreso.webp" alt="" width="200" height="249" style="opacity:0">
+      </div>
+      <button class="som" data-som aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path class="onda" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span data-som-txt>Som ligado</span></button>
+    </div>
+    <div>
+      <h2 id="t-amigo">Conhece o Amigo Bora.</h2>
+      <p class="lead">Está dentro da app, a qualquer hora. Sabe o que há na Guarda e o que costumas pedir. Pergunta-lhe o que quiseres: comida, mercado, farmácia, favores. Também fala contigo em voz alta.</p>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <div class="perguntas" id="perguntas" role="group" aria-label="Perguntas de exemplo"><button class="pergunta" data-p="hamburguer" aria-pressed="false">Apetece-me um hambúrguer. O que há?</button><button class="pergunta" data-p="receita" aria-pressed="false">Preciso de um remédio com receita.</button><button class="pergunta" data-p="limpeza" aria-pressed="false">Quero a casa limpa esta semana.</button><button class="pergunta" data-p="jantar" aria-pressed="false">Não sei o que jantar.</button></div>
+      <p class="nota">Exemplo de conversa com preços verdadeiros da app. Na app, o Amigo responde com o que está aberto na hora.</p>
+      <div class="amigo-acoes"><a class="btn btn-claro" href="https://app.boraguarda.com">Abrir a app e falar com o Amigo</a><a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-amigo">Descarregar a app</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lojas" aria-labelledby="t-lojas">
+  <div class="wrap">
+    <div class="cab"><div><h2 id="t-lojas">As casas da Guarda que já estão no Bora.</h2><p class="lead">Parceiros da cidade, com a loja inteira na app. Tocas e vais direto à loja para pedir.</p></div><a class="btn btn-linha" href="entregas.html">Ver todas as lojas</a></div>
+    <div class="lojas" data-reveal><a class="loja r" style="--d:0ms" href="https://app.boraguarda.com/#/loja/boom-burger-guarda"><img src="assets/novo/logo-boom.webp" alt="Boom! Burger" width="240" height="240" loading="lazy"><div><b>Boom! Burger</b><span>Hambúrgueres artesanais, entradas e sobremesas</span><em>Ver a loja →</em></div></a><a class="loja r" style="--d:60ms" href="https://app.boraguarda.com/#/loja/goola-acai-guarda"><img src="assets/novo/logo-goola.webp" alt="Goola Açaí" width="240" height="240" loading="lazy"><div><b>Goola Açaí</b><span>Bowls de açaí, do quiosque do La Vie</span><em>Ver a loja →</em></div></a><a class="loja r" style="--d:110ms" href="https://app.boraguarda.com/#/loja/12aa2cbb-01bd-443b-a17e-633c169d4864"><img src="assets/novo/logo-sabores-de-casa.webp" alt="Sabores de Casa Açaí" width="240" height="240" loading="lazy"><div><b>Sabores de Casa Açaí</b><span>Mercado brasileiro e açaí, mais de 100 produtos</span><em>Ver a loja →</em></div></a><a class="loja r" style="--d:150ms" href="https://app.boraguarda.com/#/loja/farmacia-se-guarda"><img src="assets/novo/logo-farmacia-se.webp" alt="Farmácia da Sé" width="240" height="240" loading="lazy"><div><b>Farmácia da Sé</b><span>Mais de 900 produtos de farmácia e bem-estar</span><em>Ver a loja →</em></div></a><a class="loja r" style="--d:180ms" href="https://app.boraguarda.com/#/loja/farmacia-teixeira-guarda"><img src="assets/novo/logo-farmacia-teixeira.webp" alt="Farmácia Teixeira" width="240" height="240" loading="lazy"><div><b>Farmácia Teixeira</b><span>Mais de 500 produtos de farmácia e bem-estar</span><em>Ver a loja →</em></div></a><a class="loja r" style="--d:200ms" href="https://app.boraguarda.com/#/loja/sabores-brasil-guarda"><img src="assets/novo/logo-sabores-do-brasil.webp" alt="Sabores do Brasil" width="240" height="240" loading="lazy"><div><b>Sabores do Brasil</b><span>Salgados e doces, também por encomenda para festas</span><em>Ver a loja →</em></div></a></div>
+    <div class="tambem">
+      <p>E fazemos as tuas compras em mais 21 lojas da Guarda:</p>
+      <div class="pilulas"><a href="https://app.boraguarda.com/#/loja/mcdonalds-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">McDonald&#x27;s</a><a href="https://app.boraguarda.com/#/loja/burgerking-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Burger King</a><a href="https://app.boraguarda.com/#/loja/kfc-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">KFC</a><a href="https://app.boraguarda.com/#/loja/jyosmi-sushi-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Jyosmi Sushi</a><a href="https://app.boraguarda.com/#/loja/fuku-sushi-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Fuku Sushi</a><a href="https://app.boraguarda.com/#/loja/pordosol-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Pôr do Sol Kebab &amp; Pizza</a><a href="https://app.boraguarda.com/#/loja/donerkebab-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Doner Kebab &amp; Pizza</a><a href="https://app.boraguarda.com/#/loja/pizzaria-central-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Pizzaria Central</a><a href="https://app.boraguarda.com/#/loja/tiagos-pizza-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Tiago&#x27;s Pizza</a><a href="https://app.boraguarda.com/#/loja/leonidas-guarda"><img src="assets/novo/cat-restaurantes.webp" alt="" width="24" height="24" loading="lazy">Leonidas Chocolates</a><a href="https://app.boraguarda.com/#/loja/continente-guarda"><img src="assets/novo/cat-supermercados.webp" alt="" width="24" height="24" loading="lazy">Continente</a><a href="https://app.boraguarda.com/#/loja/auchan-guarda"><img src="assets/novo/cat-supermercados.webp" alt="" width="24" height="24" loading="lazy">Auchan</a><a href="https://app.boraguarda.com/#/loja/pingodoce-guarda"><img src="assets/novo/cat-supermercados.webp" alt="" width="24" height="24" loading="lazy">Pingo Doce</a><a href="https://app.boraguarda.com/#/loja/intermarche-guarda"><img src="assets/novo/cat-supermercados.webp" alt="" width="24" height="24" loading="lazy">Intermarché</a><a href="https://app.boraguarda.com/#/loja/mercadona-guarda"><img src="assets/novo/cat-supermercados.webp" alt="" width="24" height="24" loading="lazy">Mercadona (beleza e higiene)</a><a href="https://app.boraguarda.com/#/loja/wells-guarda"><img src="assets/novo/cat-farmacia.webp" alt="" width="24" height="24" loading="lazy">Wells</a><a href="https://app.boraguarda.com/#/loja/worten-guarda"><img src="assets/novo/cat-lojas.webp" alt="" width="24" height="24" loading="lazy">Worten</a><a href="https://app.boraguarda.com/#/loja/zippy-guarda"><img src="assets/novo/cat-lojas.webp" alt="" width="24" height="24" loading="lazy">Zippy</a><a href="https://app.boraguarda.com/#/loja/leroy-merlin-guarda"><img src="assets/novo/cat-lojas.webp" alt="" width="24" height="24" loading="lazy">Leroy Merlin</a><a href="https://app.boraguarda.com/#/loja/kiwoko-guarda"><img src="assets/novo/cat-lojas.webp" alt="" width="24" height="24" loading="lazy">Kiwoko</a><a href="https://app.boraguarda.com/#/loja/naturhouse-guarda"><img src="assets/novo/cat-lojas.webp" alt="" width="24" height="24" loading="lazy">Natur House</a></div>
+      <p class="nota">Nestas lojas um estafeta do Bora compra por ti e leva-te o talão. O Bora é um serviço de entrega independente destas marcas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band granito" aria-labelledby="t-boom">
+  <div class="wrap">
+    <div class="video" data-video>
+      <video muted autoplay loop playsinline preload="metadata" poster="assets/novo/boom-na-chapa-poster.jpg" width="1280" height="720"><source src="assets/novo/boom-na-chapa.mp4" type="video/mp4"></video>
+      <div class="video-txt">
+        <p class="video-etq"><img src="assets/novo/logo-boom.webp" alt="" width="30" height="30">Filmado na cozinha da Boom, na Guarda</p>
+        <h2 id="t-boom">Da chapa da Boom para a tua mesa.</h2>
+        <p>Hambúrgueres feitos na hora. Pedes na app, a Boom prepara e um estafeta da cidade leva-te tudo quente.</p>
+      </div>
+      <button class="ver-video" aria-label="Ver o vídeo da Boom"><span>Ver o vídeo</span></button>
+    </div>
+    <div class="pratos" data-reveal>
+      <a class="prato r" style="--d:0ms" href="https://app.boraguarda.com/#/loja/boom-burger-guarda"><img src="assets/novo/boom-bombastico.webp" alt="Hambúrguer Boom! Bombástico" width="600" height="400" loading="lazy"><div><b>Bombástico</b><span>13,65 €</span></div></a>
+      <a class="prato r" style="--d:60ms" href="https://app.boraguarda.com/#/loja/boom-burger-guarda"><img src="assets/novo/boom-classico.webp" alt="Hambúrguer Boom! Clássico" width="600" height="400" loading="lazy"><div><b>Clássico</b><span>11,55 €</span></div></a>
+      <a class="prato r" style="--d:110ms" href="https://app.boraguarda.com/#/loja/boom-burger-guarda"><img src="assets/novo/boom-serra-da-estrela.webp" alt="Hambúrguer Boom! Serra da Estrela" width="600" height="400" loading="lazy"><div><b>Serra da Estrela</b><span>13,77 €</span></div></a>
+      <a class="prato r" style="--d:150ms" href="https://app.boraguarda.com/#/loja/boom-burger-guarda"><img src="assets/novo/boom-batata-gulosa.webp" alt="Batata gulosa da Boom" width="600" height="400" loading="lazy"><div><b>Batata gulosa</b><span>6,83 €</span></div></a>
+    </div>
+    <div class="boom-fim"><a class="btn btn-verde" href="https://app.boraguarda.com/#/loja/boom-burger-guarda">Pedir à Boom</a><p class="nota">Preços da app a 27 de novembro de 2026.</p></div>
+  </div>
+</section>
+
+<section class="band" id="servicos" aria-labelledby="t-serv">
+  <div class="wrap">
+    <div class="cab"><div><h2 id="t-serv">Não é só comida.</h2><p class="lead">A casa, o carro e os recados também se tratam no Bora, com gente de confiança da cidade.</p></div><a class="btn btn-linha" href="mais.html">Ver todos os serviços</a></div>
+    <div class="servicos" data-reveal>
+      <a class="servico r" style="--d:0ms;text-decoration:none" href="mais.html#limpeza"><img src="assets/novo/cat-limpeza.webp" alt="" width="200" height="200" loading="lazy"><h3>Limpeza da casa</h3><p>Uma profissional de confiança vai a tua casa e deixa tudo impecável. Marcas o dia e a hora na app e cancelas sem custos até 24 horas antes.</p><span class="preco">T0 ou T1 35 €</span></a><a class="servico r" style="--d:60ms;text-decoration:none" href="mais.html#casa"><img src="assets/novo/cat-casa.webp" alt="" width="200" height="200" loading="lazy"><h3>Casa e manutenção</h3><p>Montagens, pequenas reparações, jardim e pequenas mudanças, com profissionais da Guarda.</p><span class="preco">Descreves o trabalho e recebes o preço na app</span></a><a class="servico r" style="--d:110ms;text-decoration:none" href="mais.html#lavagem"><img src="assets/novo/cat-lavagem_auto.webp" alt="" width="200" height="200" loading="lazy"><h3>Lavagem auto</h3><p>Vamos buscar o carro, lavamos e devolvemos-to limpo. Não perdes tempo nenhum.</p><span class="preco">Exterior 12 € · Completa 20 €</span></a><a class="servico r" style="--d:150ms;text-decoration:none" href="mais.html#favores"><img src="assets/novo/cat-favores.webp" alt="" width="200" height="200" loading="lazy"><h3>Favores</h3><p>Levantar uma encomenda, pagar uma conta, entregar ou buscar chaves, ir à farmácia com a tua receita. Descreves o que precisas e um estafeta trata.</p><span class="preco">Normal 6 €</span></a><a class="servico r" style="--d:180ms;text-decoration:none" href="mais.html#compras"><img src="assets/novo/cat-compras.webp" alt="" width="200" height="200" loading="lazy"><h3>Levar compras</h3><p>Um estafeta faz as compras por ti e leva-tas a casa, com o talão na app.</p><span class="preco">Vês o preço na app antes de confirmar</span></a><a class="servico r" style="--d:200ms;text-decoration:none" href="mais.html#festas"><img src="assets/novo/cat-festas.webp" alt="" width="200" height="200" loading="lazy"><h3>Festas por encomenda</h3><p>Salgados, doces e bolos com data marcada, para o aniversário ou para a festa lá de casa.</p><span class="preco">Cento de salgados 52,50 €</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="band granito" id="app" aria-labelledby="t-app">
+  <div class="wrap dentro">
+    <div class="ecras">
+      <figure><img src="assets/novo/app-mercado.webp" alt="Ecrã da app Bora com produtos do Continente e preços" width="560" height="1031" loading="lazy"><figcaption>O mercado com os preços à vista</figcaption></figure>
+      <figure><img src="assets/novo/app-favores.webp" alt="Ecrã da app Bora para pedir um favor" width="560" height="1128" loading="lazy"><figcaption>Um favor em três toques</figcaption></figure>
+    </div>
+    <div>
+      <h2 id="t-app">Simples como pedir a um vizinho.</h2>
+      <p class="lead" style="margin-top:14px">Estes são ecrãs reais da app. Escolhes, pagas como te der jeito e acompanhas até à porta.</p>
+      <ul class="lista-sim">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 15h3"/></svg><div><b>Pagas como quiseres</b><span>Cartão, MB Way ou dinheiro à porta (até 40 €).</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5L9 4Z"/><path d="M9 4v13M15 6.5v13"/></svg><div><b>Vês o estafeta no mapa</b><span>Sabes onde vai o teu pedido, sem ligares a ninguém.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2 2.3 4.2 4.6 4.8l1.2-1.2 2 .9c-.3 1.2-1.4 1.9-2.6 1.8-3.4-.4-6.2-3.3-6.6-6.6-.1-1.2.6-2.3 1.8-2.6l.9 2-1.3.9Z"/></svg><div><b>Ajuda a qualquer hora</b><span>O Amigo e o suporte da app respondem 24 horas, e a equipa do Bora, aqui na Guarda, segue por escrito.</span></div></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10a2.5 2 0 0 1 5 0c0 2.5-5 1.5-5 4a2.5 2 0 0 0 5 0"/></svg><div><b>Ganhas a cada pedido</b><span>Os pedidos dão tokens, que descontam nos pedidos seguintes.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="download" aria-labelledby="t-baixar" data-portas-fim>
+  <div class="wrap">
+    <div class="baixar">
+      <div>
+        <h2 id="t-baixar">Bora? Em dois minutos estás a pedir.</h2>
+        <p class="lead">Descarrega grátis, cria a conta e usa o código <b>BEMVINDO</b> para estrear com 5 €. Se estás no computador, pede pelo site.</p>
+        <div class="portas">
+  <div class="porta"><a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-fim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>Descarregar a app</a><small>Grátis no iPhone e no Android</small></div>
+  <div class="porta"><a class="btn btn-claro" href="https://app.boraguarda.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Pedir pelo site</a><small>No computador, sem instalar nada</small></div>
 </div>
-
-<main>
-
-  <!-- CINEMA — capítulos controlados pelo scroll -->
-  <h1 class="sr-only">Bora App — entregas, viagens, limpeza e reservas na Guarda</h1>
-  <section id="inicio" class="cinema" aria-label="A história do Bora na Guarda">
-    <div class="cinema-stage">
-
-      <!-- C1 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c1_guarda_dawn.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">01 · A cidade</span>
-          <h2 class="cine-title"><span class="cine-word">A</span> <span class="cine-word accent">Guarda</span> <span class="cine-word">tem</span> <span class="cine-word">tudo</span> <span class="cine-word">perto.</span></h2>
-          <p class="cine-sub">Uma cidade pequena não precisa de dez aplicações estrangeiras. Precisa de uma que seja daqui — e que conheça as ruas, as lojas e as pessoas.</p>
-          <div class="cine-cta">
-            <a href="https://app.boraguarda.com" target="_blank" rel="noopener" class="cine-btn cine-btn-primary">
-              <i data-lucide="shopping-bag" class="w-5 h-5"></i> Pedir pelo site →
-            </a>
-          </div>
-        </div>
+        <div class="lojas-app"><a href="https://apps.apple.com/pt/app/bora-entregas-e-servicos/id6809954739">App Store →</a><a href="https://play.google.com/store/apps/details?id=pt.boraapp.bora">Google Play →</a></div>
       </div>
-
-      <!-- C2 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c2_estafeta_rua.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">02 · Entregas</span>
-          <h2 class="cine-title"><span class="cine-word">Entregas</span> <span class="cine-word">em</span> <span class="cine-word accent">minutos.</span></h2>
-          <p class="cine-sub">Restaurantes, farmácia e lojas, entregues por gente da cidade.</p>
-        </div>
-      </div>
-
-      <!-- C3 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c3_mercado_sacos.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">03 · Mercado</span>
-          <h2 class="cine-title"><span class="cine-word">O</span> <span class="cine-word">mercado</span> <span class="cine-word">até</span> <span class="cine-word">à</span> <span class="cine-word">tua</span> <span class="cine-word accent">porta.</span></h2>
-          <p class="cine-sub">Compras do supermercado, fresquinhas, sem sair de casa.</p>
-        </div>
-      </div>
-
-      <!-- C4 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c4_tvde_noite.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">04 · Viagens</span>
-          <h2 class="cine-title"><span class="cine-word">Viagens</span> <span class="cine-word">com</span> <span class="cine-word">motoristas</span> <span class="cine-word">da</span> <span class="cine-word accent">cidade.</span></h2>
-          <p class="cine-sub">Pede uma viagem e chega onde precisas, ao melhor preço.</p>
-        </div>
-      </div>
-
-      <!-- C5 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c5_limpeza_sala.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">05 · Limpeza</span>
-          <h2 class="cine-title"><span class="cine-word">A</span> <span class="cine-word">tua</span> <span class="cine-word">casa</span> <span class="cine-word accent">impecável.</span></h2>
-          <p class="cine-sub">Profissionais de confiança para limpeza doméstica, em tua casa.</p>
-        </div>
-      </div>
-
-      <!-- C6 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c6_reserva_mesa.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">06 · Reservas</span>
-          <h2 class="cine-title"><span class="cine-word">Reserva</span> <span class="cine-word">mesa.</span> <span class="cine-word">Marca</span> <span class="cine-word">o</span> <span class="cine-word">teu</span> <span class="cine-word accent">corte.</span></h2>
-          <p class="cine-sub">Mesa no restaurante ou hora no barbeiro — em segundos.</p>
-        </div>
-      </div>
-
-      <!-- C7 -->
-      <div class="cine-scene">
-        <div class="cine-img" style="background-image:url('assets/cinema/c7_maos_telemovel.webp')"></div>
-        <div class="cine-overlay"></div>
-        <div class="cine-caption">
-          <span class="cine-kicker">07 · Bora</span>
-          <h2 class="cine-title"><span class="cine-word accent">Bora.</span> <span class="cine-word">Uma</span> <span class="cine-word">app,</span> <span class="cine-word">a</span> <span class="cine-word">cidade</span> <span class="cine-word">inteira.</span></h2>
-          <div class="cine-cta">
-            <a href="https://www.boraguarda.com/baixar?de=site-inicio" class="cine-btn cine-btn-primary">
-              <i data-lucide="smartphone" class="w-5 h-5"></i> Descarregar grátis
-            </a>
-            <a href="index.html#download" class="cine-btn cine-btn-ghost">
-              <i data-lucide="qr-code" class="w-5 h-5"></i> Aponta a câmara
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="cine-dots" aria-hidden="true"></div>
-      <div class="cine-hint" aria-hidden="true">
-        <span>Desliza</span>
-        <i data-lucide="chevron-down" class="w-4 h-4"></i>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ======================================================================
-       A HISTÓRIA DO PEDIDO — cena assinatura (missão site-premio, 2026-08-29)
-       A pessoa desce e o pedido acontece à frente dela, com ecrãs reais da app.
-       Sem JavaScript: fica uma lista normal, com as fotografias todas visíveis.
-       ====================================================================== -->
-  <section class="pedido" id="historia-do-pedido" aria-label="Como um pedido acontece, do princípio ao fim">
-    <div class="pedido-alt">
-      <div class="pedido-fixa">
-        <div class="pedido-grelha">
-
-          <div>
-            <h2 class="pedido-titulo">Um pedido, do princípio ao fim.</h2>
-            <p class="pedido-lead">Não é uma promessa. É o que acontece a cada pedido feito na Guarda, tal como aparece no telemóvel.</p>
-
-            <div class="pedido-passo" data-passo="0">
-              <span class="pedido-num">1</span>
-              <div><h3>Abres e escolhes</h3><p>Restaurantes, mercados, farmácia, viagens, limpeza e marcações. Tudo no mesmo sítio.</p></div>
-            </div>
-            <div class="pedido-passo" data-passo="1">
-              <span class="pedido-num">2</span>
-              <div><h3>Enches o carrinho</h3><p>Os produtos das lojas da cidade, com o preço à frente antes de confirmares.</p></div>
-            </div>
-            <div class="pedido-passo" data-passo="2">
-              <span class="pedido-num">3</span>
-              <div><h3>Pagas como te der jeito</h3><p>Cartão, MB Way ou dinheiro à porta. Os três funcionam desde o primeiro dia.</p></div>
-            </div>
-            <div class="pedido-passo" data-passo="3">
-              <span class="pedido-num">4</span>
-              <div><h3>Um estafeta da cidade recolhe</h3><p>Gente daqui, que conhece as ruas e sabe onde é a tua porta.</p></div>
-            </div>
-            <div class="pedido-passo" data-passo="4">
-              <span class="pedido-num">5</span>
-              <div><h3>Chega a tua casa</h3><p>Segues o caminho no mapa até bater à porta. Sem ligar a ninguém a perguntar.</p></div>
-            </div>
-          </div>
-
-          <div class="pedido-palco">
-            <figure class="pedido-foto" data-foto="0">
-              <img src="assets/img/app/home-categorias.png" width="640" height="1289" loading="lazy"
-                   alt="Ecrã inicial do Bora App com as categorias da Guarda">
-              <figcaption class="pedido-legenda">1 · Abres e escolhes</figcaption>
-            </figure>
-            <figure class="pedido-foto" data-foto="1">
-              <img src="assets/img/app/mercado-produtos.png" width="640" height="1178" loading="lazy"
-                   alt="Lista de produtos de mercado dentro do Bora App">
-              <figcaption class="pedido-legenda">2 · Enches o carrinho</figcaption>
-            </figure>
-            <figure class="pedido-foto" data-foto="2">
-              <img src="assets/img/app/motorista-pagamento.png" width="640" height="1336" loading="lazy"
-                   alt="Ecrã de pagamento do Bora App com cartão, MB Way e dinheiro">
-              <figcaption class="pedido-legenda">3 · Pagas como te der jeito</figcaption>
-            </figure>
-            <figure class="pedido-foto" data-foto="3">
-              <img src="assets/cinema/c2_estafeta_rua.webp" width="1376" height="768" loading="lazy"
-                   alt="Estafeta do Bora numa rua da Guarda">
-              <figcaption class="pedido-legenda">4 · Um estafeta da cidade recolhe</figcaption>
-            </figure>
-            <figure class="pedido-foto" data-foto="4">
-              <img src="assets/cinema/c7_maos_telemovel.webp" width="1376" height="768" loading="lazy"
-                   alt="Mãos a seguir o pedido no telemóvel">
-              <figcaption class="pedido-legenda">5 · Chega a tua casa</figcaption>
-            </figure>
-          </div>
-
-        </div>
-        <div class="pedido-barra" aria-hidden="true"><i id="pedido-progresso"></i></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- VIDEO + ATALHOS (2026-08-23) — data-nocapture: o estudio de anuncios
-       esconde o player antes de gravar, senao filmava o video dentro do video. -->
-  <section id="video" class="bg-[#05140d] py-14 sm:py-20" data-nocapture>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="rounded-2xl overflow-hidden border border-white/10 bg-black shadow-2xl">
-        <video controls preload="none" class="w-full h-auto block"
-               poster="assets/video/bora-apresentacao-poster.jpg" width="1920" height="1080">
-          <source src="assets/video/bora-apresentacao.mp4" type="video/mp4">
-          O teu navegador nao consegue mostrar este video.
-        </video>
-      </div>
-      <p class="text-center text-white/50 text-sm mt-4">Um minuto e meio a ver o Bora por dentro.</p>
-    </div>
-  </section>
-
-  <section id="o-que-da" class="bg-[#05140d] pb-16 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-white text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">O que da para pedir</h2>
-      <p class="text-white/60 mb-8">Cada uma tem a sua pagina, com as casas que ja estao no Bora.</p>
-      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-        <a href="/viagens" class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-emerald-400/50 transition">
-          <img src="assets/img/cat_motorista.png" alt="Viagens" class="w-full h-28 object-cover" loading="lazy" width="600" height="600">
-          <div class="p-4"><b class="block text-white">Viagens</b><span class="text-white/50 text-sm">Preco fechado</span></div>
-        </a>
-        <a href="/entregas" class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-emerald-400/50 transition">
-          <img src="assets/img/cat_supermercados.png" alt="Entregas" class="w-full h-28 object-cover" loading="lazy" width="1024" height="1024">
-          <div class="p-4"><b class="block text-white">Entregas</b><span class="text-white/50 text-sm">Mercados e restaurantes</span></div>
-        </a>
-        <a href="/beleza" class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-emerald-400/50 transition">
-          <img src="assets/img/cat_beleza.png" alt="Beleza" class="w-full h-28 object-cover" loading="lazy" width="1024" height="1024">
-          <div class="p-4"><b class="block text-white">Beleza</b><span class="text-white/50 text-sm">Marca a tua hora</span></div>
-        </a>
-        <a href="/festas" class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-emerald-400/50 transition">
-          <img src="assets/img/cat_encomenda.png" alt="Festas" class="w-full h-28 object-cover" loading="lazy" width="1024" height="1024">
-          <div class="p-4"><b class="block text-white">Festas</b><span class="text-white/50 text-sm">Em breve</span></div>
-        </a>
-        <a href="/mais" class="group rounded-2xl overflow-hidden border border-white/10 bg-white/5 hover:border-emerald-400/50 transition">
-          <img src="assets/img/cat_favores.png" alt="E ainda" class="w-full h-28 object-cover" loading="lazy" width="600" height="600">
-          <div class="p-4"><b class="block text-white">E ainda</b><span class="text-white/50 text-sm">Farmacia, limpeza, favores</span></div>
-        </a>
-      </div>
-      <p class="mt-8"><a href="/ser-parceiro" class="text-emerald-400 font-semibold underline">Tens um negocio na Guarda? Poe-o no Bora &rarr;</a></p>
-    </div>
-  </section>
-
-
-  <!-- APP SHOWCASE (ecrã real da app) -->
-  <section id="app" class="relative overflow-hidden bg-[#05140d] text-white">
-    <div class="absolute inset-0 bg-center bg-cover opacity-25" style="background-image:url('assets/cinema/c9_cidade_noite.webp')" aria-hidden="true"></div>
-    <div class="absolute inset-0" style="background:linear-gradient(120deg, rgba(6,95,70,0.94) 0%, rgba(5,20,13,0.78) 100%)" aria-hidden="true"></div>
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
-      <div data-reveal>
-        <h2 class="text-3xl sm:text-4xl font-extrabold mb-5 leading-tight">Toda a cidade,<br>num só ecrã.</h2>
-        <p class="text-white/80 text-lg mb-10 max-w-lg">Do pequeno-almoço à boleia da noite, o Bora junta tudo o que a Guarda tem para oferecer numa app simples e rápida.</p>
-        <div class="grid grid-cols-3 gap-6 max-w-md">
-          <div>
-            <p class="text-4xl font-extrabold bora-counter" data-target="11">0</p>
-            <p class="text-sm text-white/70 mt-1">categorias num só app</p>
-          </div>
-          <div>
-            <p class="text-4xl font-extrabold bora-counter" data-target="1">0</p>
-            <p class="text-sm text-white/70 mt-1">cidade — a Guarda</p>
-          </div>
-          <div>
-            <p class="text-4xl font-extrabold bora-counter" data-target="2">0</p>
-            <p class="text-sm text-white/70 mt-1">pagamentos seguros</p>
-          </div>
-        </div>
-      </div>
-      <div class="flex justify-center" data-reveal>
-        <div class="bora-phone-frame">
-          <img src="assets/img/screenshot-home.png" alt="Ecrã principal da app Bora com as categorias disponíveis na Guarda" loading="lazy" width="390" height="844">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CATEGORIAS -->
-  <section id="categorias" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="text-center mb-14" data-reveal>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">O que podes fazer com o Bora em Guarda</h2>
-      <p class="text-gray-600 max-w-2xl mx-auto">Uma app, várias formas de facilitar o teu dia a dia na Guarda.</p>
-    </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6" data-reveal-stagger>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_restaurantes.png" alt="Entrega de restaurantes na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Restaurantes</h3>
-        <p class="text-sm text-gray-600">Os teus pratos favoritos entregues quentinhos.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_supermercados.png" alt="Entrega de supermercado na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Supermercados</h3>
-        <p class="text-sm text-gray-600">Compras do Continente, Lidl, Auchan e mais, até à tua porta.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_farmacia.png" alt="Entrega de farmácia na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Farmácia</h3>
-        <p class="text-sm text-gray-600">Medicamentos e produtos de saúde sem sair de casa.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_motorista.png" alt="Viagens TVDE na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="600" height="600">
-        <h3 class="font-bold text-[#065F46] mb-1">Viagens</h3>
-        <p class="text-sm text-gray-600">Pede uma viagem e chega onde precisas, ao melhor preço.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_encomenda.png" alt="Enviar encomendas na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Enviar Encomenda</h3>
-        <p class="text-sm text-gray-600">Envia pacotes dentro da cidade em minutos.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_compras.png" alt="Levar Compras" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Levar Compras</h3>
-        <p class="text-sm text-gray-600">Um estafeta faz as tuas compras por ti.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_reservar_mesa.png" alt="Reservar Mesa" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Reservar Mesa</h3>
-        <p class="text-sm text-gray-600">Reserva mesa nos melhores restaurantes da Guarda.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_favores.png" alt="Favores" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="600" height="600">
-        <h3 class="font-bold text-[#065F46] mb-1">Favores</h3>
-        <p class="text-sm text-gray-600">Precisas de algo? Pede um favor, nós tratamos.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_lojas.png" alt="Lojas" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Lojas</h3>
-        <p class="text-sm text-gray-600">Produtos de lojas locais e marcas conhecidas.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_beleza.png" alt="Beleza" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="1024" height="1024">
-        <h3 class="font-bold text-[#065F46] mb-1">Beleza</h3>
-        <p class="text-sm text-gray-600">Marca cabeleireiro, barbeiro ou estética em segundos.</p>
-      </div>
-
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <img src="assets/img/cat_limpeza.webp" alt="Limpeza doméstica na Guarda" loading="lazy" class="w-20 h-20 mx-auto mb-4 object-contain" width="512" height="512">
-        <h3 class="font-bold text-[#065F46] mb-1">Limpeza</h3>
-        <p class="text-sm text-gray-600">Profissionais de confiança para limpeza doméstica, em tua casa.</p>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- DIVISÓRIA CINEMÁTICA (granito + luz verde) -->
-  <section class="relative overflow-hidden py-24 md:py-32 bg-[#05140d] text-white text-center" aria-label="Feito na Guarda">
-    <div class="absolute left-0 right-0 top-[-12%] h-[124%] bg-center bg-cover" style="background-image:url('assets/cinema/c8_granito_verde.webp')" data-parallax aria-hidden="true"></div>
-    <div class="absolute inset-0 bg-[#05140d]/75" aria-hidden="true"></div>
-    <div class="relative max-w-3xl mx-auto px-6">
-      <p class="text-2xl sm:text-4xl font-extrabold leading-snug">Feito na Guarda.<br><span class="text-[#4ade80]">Movido por quem cá vive.</span></p>
-    </div>
-  </section>
-
-  <!-- PORQUÊ O BORA -->
-  <section id="porque-bora" class="bg-[#F0FDF4] border-y border-green-100 py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14" data-reveal>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">Porquê escolher o Bora?</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">O Bora é o super-app local da Guarda: entregas, viagens, limpeza, reservas e favores num só sítio — feito por quem é daqui.</p>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6" data-reveal-stagger>
-
-        <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-          <img src="assets/img/why_app_unico.webp" alt="Vários serviços num só app" loading="lazy" class="w-24 h-24 mx-auto mb-4 object-contain" width="512" height="512">
-          <h3 class="font-bold text-[#065F46] mb-2">Tudo num só app</h3>
-          <p class="text-sm text-gray-600">Comida, mercado, farmácia, viagens, limpeza, reservas e favores no mesmo sítio. Em vez de teres o Uber, o Glovo e apps de reservas à parte, está tudo no Bora.</p>
-        </div>
-
-        <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-          <img src="assets/img/why_suporte.webp" alt="Suporte 24 horas e equipa local da Guarda" loading="lazy" class="w-24 h-24 mx-auto mb-4 object-contain" width="512" height="512">
-          <h3 class="font-bold text-[#065F46] mb-2">Suporte 24h e equipa local</h3>
-          <p class="text-sm text-gray-600">Atendimento por telefone 24 horas com um assistente virtual, e uma equipa local da Guarda que responde por escrito. Para clientes, parceiros e estafetas.</p>
-        </div>
-
-        <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-          <img src="assets/img/why_viagens.webp" alt="Viagens com menos espera" loading="lazy" class="w-24 h-24 mx-auto mb-4 object-contain" width="512" height="512">
-          <h3 class="font-bold text-[#065F46] mb-2">Viagens com menos espera</h3>
-          <p class="text-sm text-gray-600">Os motoristas são da própria cidade, por isso o carro chega mais depressa até ti.</p>
-        </div>
-
-        <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-          <img src="assets/img/why_guarda.webp" alt="Feito na Guarda" loading="lazy" class="w-24 h-24 mx-auto mb-4 object-contain" width="512" height="512">
-          <h3 class="font-bold text-[#065F46] mb-2">Feito na Guarda, para a Guarda</h3>
-          <p class="text-sm text-gray-600">Um projeto local, pensado à medida da cidade e de quem cá vive.</p>
-        </div>
-
-      </div>
-
-      <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm font-medium text-gray-600">
-        <span class="inline-flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-[#16A34A]"></i> Apoia o comércio local</span>
-        <span class="inline-flex items-center gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-[#16A34A]"></i> Pagamentos seguros — MB Way e cartão</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMO FUNCIONA -->
-  <section id="como-funciona" class="bg-white py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14" data-reveal>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">Como funciona</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">Em três passos simples, tens tudo o que precisas a caminho.</p>
-      </div>
-      <div class="grid md:grid-cols-3 gap-8" data-reveal-stagger>
-        <div class="text-center px-6">
-          <div class="w-16 h-16 rounded-full bg-[#16A34A]/10 flex items-center justify-center mx-auto mb-5">
-            <i data-lucide="download" class="w-8 h-8 text-[#16A34A]"></i>
-          </div>
-          <h3 class="font-bold text-lg mb-2">1. Descarrega</h3>
-          <p class="text-gray-600 text-sm">Instala o Bora grátis na App Store ou no Google Play.</p>
-        </div>
-        <div class="text-center px-6">
-          <div class="w-16 h-16 rounded-full bg-[#16A34A]/10 flex items-center justify-center mx-auto mb-5">
-            <i data-lucide="mouse-pointer-click" class="w-8 h-8 text-[#16A34A]"></i>
-          </div>
-          <h3 class="font-bold text-lg mb-2">2. Escolhe</h3>
-          <p class="text-gray-600 text-sm">Seleciona a categoria e faz o teu pedido.</p>
-        </div>
-        <div class="text-center px-6">
-          <div class="w-16 h-16 rounded-full bg-[#16A34A]/10 flex items-center justify-center mx-auto mb-5">
-            <i data-lucide="package-check" class="w-8 h-8 text-[#16A34A]"></i>
-          </div>
-          <h3 class="font-bold text-lg mb-2">3. Recebe</h3>
-          <p class="text-gray-600 text-sm">Acompanha em tempo real até chegar a ti.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PEDIR PELO SITE -->
-  <section id="web-em-breve" class="bg-white py-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bora-card bg-gradient-to-br from-[#16A34A] to-[#065F46] rounded-3xl p-10 text-center text-white shadow-lg" data-reveal>
-        <span class="inline-flex items-center gap-2 bg-white/15 text-xs font-semibold uppercase tracking-wide px-3 py-1 rounded-full mb-4">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Já disponível
-        </span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold mb-3">Há dois caminhos para pedir</h2>
-        <p class="text-white/90 max-w-xl mx-auto mb-8">Escolhe o que te dá mais jeito. Os dois dão acesso a tudo o que o Bora tem.</p>
-        <!-- Dois caminhos com o MESMO peso: metade das pessoas anda de iPhone ou
-             esta no computador, e a web em letra miudinha mandava-as embora. -->
-        <div class="grid sm:grid-cols-2 gap-5 max-w-2xl mx-auto text-left">
-          <div class="flex flex-col gap-2">
-            <a href="https://www.boraguarda.com/baixar?de=site-inicio" target="_blank" rel="noopener"
-               class="inline-flex items-center justify-center gap-2 bg-white text-[#15803D] hover:bg-white/90 font-bold px-6 py-4 min-h-[52px] rounded-full transition">
-              <i data-lucide="download" class="w-4 h-4"></i> Descarregar a app
-            </a>
-            <span class="text-sm text-white/85 text-center">iPhone e Android. Instala e recebe os avisos do pedido.</span>
-          </div>
-          <div class="flex flex-col gap-2">
-            <a href="https://app.boraguarda.com" target="_blank" rel="noopener"
-               class="inline-flex items-center justify-center gap-2 bg-white text-[#15803D] hover:bg-white/90 font-bold px-6 py-4 min-h-[52px] rounded-full transition">
-              <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pedir pelo site
-            </a>
-            <span class="text-sm text-white/85 text-center">No computador, sem instalar nada.</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DOWNLOAD -->
-  <section id="download" class="bg-[#FFF7ED] border-y border-orange-100 py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">Descarrega o Bora agora</h2>
-      <p class="text-gray-600 mb-10">Aponta a câmara do telemóvel ao QR — abre a App Store ou a Google Play, conforme o aparelho — ou toca na tua loja.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-10">
-        <!-- 2026-10-15: um QR só, para /baixar?de=qr-site (bora-site/tools/qr/bora_qr.py),
-             que manda cada telemóvel para a loja certa. Antes era um QR só da loja Android e uma
-             frase a dizer que o iPhone vinha mais tarde — a app está na App Store desde 20/09. -->
-        <a href="https://www.boraguarda.com/baixar?de=site-inicio" aria-label="Página de descarga do Bora">
-          <img src="assets/img/qr-baixar-site.png" alt="QR code para descarregar o Bora App — abre a App Store no iPhone e a Google Play no Android" loading="lazy" class="w-40 h-40 bg-white p-3 rounded-2xl shadow-md" width="708" height="708">
-        </a>
-        <div class="flex flex-col items-center gap-4">
-          <!-- Os dois selos oficiais, lado a lado. No telemóvel, o da loja do aparelho
-               vem primeiro e maior (data-aparelho, no <head>); no computador ficam iguais.
-               Sem JavaScript ficam os dois iguais e os dois funcionam. -->
-          <div class="lojas-selos flex flex-wrap items-center justify-center gap-3">
-            <a class="selo-loja selo-ios" href="https://apps.apple.com/pt/app/bora-entregas-e-servicos/id6809954739" aria-label="Descarregar na App Store">
-              <img src="assets/img/app-store-badge-pt.svg" alt="Descarregar na App Store" loading="lazy" width="168" height="56">
-            </a>
-            <a class="selo-loja selo-android" href="https://play.google.com/store/apps/details?id=pt.boraapp.bora" aria-label="Obter no Google Play">
-              <img src="assets/img/google-play-badge-pt.png" alt="Obter no Google Play" loading="lazy" width="188" height="56">
-            </a>
-          </div>
-          <p class="text-sm text-gray-500">Disponível para iPhone e Android.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA DUPLO -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-    <div class="grid md:grid-cols-2 gap-6" data-reveal-stagger>
-      <div class="bg-white rounded-2xl p-8 shadow-sm border border-orange-100">
-        <h3 class="text-xl font-bold text-[#065F46] mb-2">Tens um negócio?</h3>
-        <p class="text-gray-600 mb-6">Junta-te ao Bora e vende para toda a Guarda.</p>
-        <a href="parceiros.html" class="inline-flex items-center gap-2 bg-[#F97316] hover:bg-[#EA580C] text-[#431407] font-bold px-6 py-3 min-h-[48px] rounded-full transition">
-          Ser Parceiro <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-      <div class="bg-white rounded-2xl p-8 shadow-sm border border-green-100">
-        <h3 class="text-xl font-bold text-[#065F46] mb-2">Queres ganhar dinheiro a entregar?</h3>
-        <p class="text-gray-600 mb-6">Torna-te estafeta ou motorista Bora.</p>
-        <a href="estafetas.html" class="inline-flex items-center gap-2 bg-[#15803D] hover:bg-[#166534] text-white font-bold px-6 py-3 min-h-[48px] rounded-full transition">
-          Ser Estafeta <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<!-- FOOTER -->
-<footer class="bg-[#065F46] text-white pt-16 pb-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-10">
-    <div class="col-span-2 md:col-span-1">
-      <img src="assets/img/bora_logo.png" class="h-10 w-auto mb-4 brightness-0 invert" alt="Bora App" loading="lazy" width="1376" height="768">
-      <p class="text-sm text-white/70">Tudo o que precisas, num só toque.</p>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Categorias</h4>
-      <ul class="space-y-2 text-sm text-white/80">
-        <li><a href="index.html#categorias" class="hover:text-white">Restaurantes</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Supermercados</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Farmácia</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Viagens</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Limpeza</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Favores</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Bora</h4>
-      <ul class="space-y-2 text-sm text-white/80">
-        <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
-        <li><a href="termos.html" class="hover:text-white">Termos e Condições</a></li>
-        <li><a href="privacidade.html" class="hover:text-white">Privacidade</a></li>
-        <li><a href="parceiros.html" class="hover:text-white">Ser Parceiro</a></li>
-        <li><a href="estafetas.html" class="hover:text-white">Ser Estafeta</a></li>
-        <li><a href="trabalhos.html" class="hover:text-white">Sites que fizemos</a></li>
-        <li><a href="orcamento.html" class="hover:text-white">Pedir orçamento</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Contacto</h4>
-      <p class="text-sm text-white/80"><a href="mailto:suporte@boraguarda.com?subject=Contacto%20Site%20Bora" class="hover:text-white">suporte@boraguarda.com</a></p>
-      <!-- TODO Danilo: confirmar email de contacto oficial -->
-      <!-- O Bora nao tem contas de redes sociais confirmadas. Dois links
-           mortos (href="#") viviam aqui e o fiscal visual apanhou-os: sao
-           becos sem saida. Ficam os caminhos que existem mesmo. Quando as
-           contas existirem, acrescentam-se aqui. (2026-08-29) -->
-      <p class="text-sm text-white/80 mt-3">
-        <a href="https://api.whatsapp.com/send?phone=351937501673" target="_blank" rel="noopener" class="hover:text-white">WhatsApp 937 501 673</a>
-      </p>
-      <p class="text-sm text-white/80 mt-1">
-        <a href="tel:+351937501673" class="hover:text-white">Telefone 937 501 673</a>
-      </p>
+      <div class="qr"><img src="assets/novo/qr-baixar.svg" alt="Código QR para descarregar a app Bora" width="188" height="188"><span>Aponta a câmara do telemóvel</span></div>
     </div>
   </div>
-  <div class="text-center text-xs text-white/60 mt-12 border-t border-white/10 pt-6">
-    <p>Bora App — serviço de entregas, viagens e reservas na cidade da Guarda, Portugal.</p>
-    <p class="mt-1">© 2026 Bora App · Guarda, Portugal · Todos os direitos reservados</p>
+</section>
+
+<section class="band" aria-labelledby="t-trab" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-trab" style="margin-bottom:28px">O Bora também é para quem trabalha cá.</h2>
+    <div class="trabalha">
+      <a class="cartao-t" href="ser-parceiro.html"><img src="assets/novo/cat-lojas.webp" alt="" width="200" height="200" loading="lazy"><div><b>Tens um negócio?</b><span>Põe a tua loja no Bora e vende para a cidade inteira.</span><em>Ser parceiro →</em></div></a>
+      <a class="cartao-t" href="estafetas.html"><img src="assets/novo/cat-encomenda.webp" alt="" width="200" height="200" loading="lazy"><div><b>Queres ganhar a entregar?</b><span>Trabalha nas horas que te dão jeito, aqui na Guarda.</span><em>Ser estafeta →</em></div></a>
+    </div>
+  </div>
+</section>
+</main>
+<section class="band granito" id="ajuda" aria-labelledby="t-ajuda">
+  <div class="wrap">
+    <div class="cab"><div><h2 id="t-ajuda">Precisas de ajuda?</h2><p class="lead">Respondemos a qualquer hora. Escolhe o caminho que te dá mais jeito.</p></div></div>
+    <div class="ajuda">
+      <a href="https://app.boraguarda.com"><img src="assets/novo/amigo-icone.webp" alt="" width="144" height="144"><b>Na app, a qualquer hora</b><span>O botão laranja de ajuda e o Amigo respondem 24 horas por dia.</span></a>
+      <a href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20Bora%20App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2 2.3 4.2 4.6 4.8l1.2-1.2 2 .9c-.3 1.2-1.4 1.9-2.6 1.8-3.4-.4-6.2-3.3-6.6-6.6-.1-1.2.6-2.3 1.8-2.6l.9 2-1.3.9Z"/></svg><b>WhatsApp do Bora</b><span>937 501 673. A equipa da Guarda responde por escrito.</span></a>
+      <a href="mailto:suporte@boraguarda.com?subject=Ajuda%20Bora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><b>Email</b><span>suporte@boraguarda.com</span></a>
+      <a href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.2v.3"/></svg><b>Perguntas frequentes</b><span>Entregas, pagamentos, favores, limpeza e mais.</span></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290" loading="lazy">
+        <p>Entregas, compras e serviços na Guarda, numa app só.</p>
+      </div>
+      <div><h4>Pedir</h4><ul><li><a href="entregas.html">Lojas e entregas</a></li><li><a href="mais.html">Serviços</a></li><li><a href="festas.html">Festas</a></li><li><a href="https://app.boraguarda.com">Pedir pelo site</a></li><li><a href="https://boraguarda.com/baixar?de=site-rodape-inicio">Descarregar a app</a></li></ul></div>
+      <div><h4>Bora</h4><ul><li><a href="index.html#amigo">Amigo Bora</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="ser-parceiro.html">Ser parceiro</a></li><li><a href="estafetas.html">Ser estafeta</a></li><li><a href="faq.html">Perguntas frequentes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:suporte@boraguarda.com">suporte@boraguarda.com</a></li><li><a href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20Bora%20App">WhatsApp 937 501 673</a></li><li><a href="termos.html">Termos</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="https://www.livroreclamacoes.pt/Inicio/">Livro de Reclamações</a></li></ul></div>
+    </div>
+    <div class="rod-fim"><span>© 2026 Bora · Feito na Guarda</span><span>Este site foi feito por nós. Queres um assim para o teu negócio? <a href="orcamento.html">Pede orçamento</a></span></div>
   </div>
 </footer>
-
-<!-- AS DUAS PORTAS coladas ao fundo, no telemovel. Do MESMO tamanho.
-     Cicatriz de 28/08: um botao grande da Play Store com a web em letra
-     miudinha por baixo mandava embora metade das pessoas, que anda de iPhone. -->
-<nav class="portas-fixas" aria-label="Pedir pelo Bora">
-  <a class="p-app" href="https://www.boraguarda.com/baixar?de=site-inicio" target="_blank" rel="noopener">
-    Descarregar a app<small>iPhone e Android</small>
-  </a>
-  <a class="p-web" href="https://app.boraguarda.com" target="_blank" rel="noopener">
-    Pedir pelo site<small>no computador · sem instalar</small>
-  </a>
-</nav>
-
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/animations.js"></script>
-<script src="assets/js/cinema.js"></script>
-<script src="assets/js/pedido.js"></script>
+<div class="barra" id="barra">
+  <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-barra-inicio">Descarregar</a>
+  <a class="btn btn-verde" href="https://app.boraguarda.com">Pedir pelo site</a>
+</div>
+<script src="assets/novo/bora.js?v=20261127"></script>
+<script type="application/json" id="dados-demo">{"cenarios": {"boom": {"nome": "Boom! Burger", "sub": "Hambúrgueres artesanais", "logo": "assets/novo/logo-boom.webp", "link": "https://app.boraguarda.com/#/loja/boom-burger-guarda", "itens": [["Boom! Bombástico", 13.65], ["Batata gulosa", 6.83]], "pag": "mbway", "linha": "Entrega desde 2,50 € até 4 km", "ladrilho": "boom", "passos": ["A Boom está a preparar", "O estafeta recolheu o pedido", "A caminho da tua porta"], "fim": "Chegou. Bom apetite!"}, "goola": {"nome": "Goola Açaí", "sub": "Bowls de açaí do La Vie", "logo": "assets/novo/logo-goola.webp", "link": "https://app.boraguarda.com/#/loja/goola-acai-guarda", "itens": [["Big Bowl", 11.55]], "pag": "cartao", "linha": "Entrega desde 2,50 € até 4 km", "ladrilho": "goola", "passos": ["A Goola está a preparar", "O estafeta recolheu o pedido", "A caminho da tua porta"], "fim": "Chegou. Está fresquinho!"}, "mercado": {"nome": "Continente", "sub": "Um estafeta compra por ti", "logo": "assets/novo/cat-supermercados.webp", "link": "https://app.boraguarda.com/#/loja/continente-guarda", "itens": [["Leite meio gordo 1 L", 0.86], ["Ovos classe M/L, 12 un.", 3.49], ["Azeite virgem extra 75 cl", 4.29]], "pag": "dinheiro", "linha": "Entrega desde 2,50 € até 4 km", "ladrilho": "mercado", "passos": ["O estafeta está a fazer as tuas compras", "Compras pagas, talão na app", "A caminho da tua porta"], "fim": "Chegou. O talão está na app."}, "farmacia": {"nome": "Farmácia da Sé", "sub": "Farmácia parceira", "logo": "assets/novo/logo-farmacia-se.webp", "link": "https://app.boraguarda.com/#/loja/farmacia-se-guarda", "itens": [["Creme muda-fraldas Halibut 150 g", 15.4]], "pag": "mbway", "linha": "Entrega desde 2,50 € até 4 km", "ladrilho": "farmacia", "passos": ["A farmácia está a preparar", "O estafeta recolheu o pedido", "A caminho da tua porta"], "fim": "Chegou. Melhoras!"}, "limpeza": {"nome": "Limpeza da casa", "sub": "Profissionais da Guarda", "logo": "assets/novo/cat-limpeza.webp", "link": "https://app.boraguarda.com", "itens": [["Limpeza de casa T2", 45.0]], "pag": "cartao", "linha": "Escolhes o dia e a hora na app", "ladrilho": "limpeza", "passos": ["Profissional confirmada", "A sair para tua casa", "A chegar à tua porta"], "fim": "A tua casa vai ficar impecável."}}, "fichas": {"i-lojas": {"nome": "Lojas", "img": "assets/novo/cat-lojas.webp", "txt": "Worten, Zippy, Leroy Merlin, Kiwoko e Natur House. Um estafeta compra por ti e leva-te o talão.", "preco": "Entrega desde 2,50 €", "link": "entregas.html#lojas", "botao": "Ver as lojas"}, "i-encomenda": {"nome": "Enviar encomenda", "img": "assets/novo/cat-encomenda.webp", "txt": "Levamos uma encomenda de uma porta para outra, dentro da Guarda.", "preco": "Vês o preço na app antes de confirmar", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-compras": {"nome": "Levar compras", "img": "assets/novo/cat-compras.webp", "txt": "Um estafeta faz as compras por ti e leva-tas a casa, com o talão na app.", "preco": "Vês o preço na app antes de confirmar", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-favores": {"nome": "Favores", "img": "assets/novo/cat-favores.webp", "txt": "Levantar uma encomenda, pagar uma conta, entregar ou buscar chaves, ir à farmácia com a tua receita. Descreves o que precisas e um estafeta trata.", "preco": "Normal 6 € · Expresso 10 € · Passar em tua casa primeiro +2 €", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-mesa": {"nome": "Reservar mesa", "img": "assets/novo/cat-reservar_mesa.webp", "txt": "Escolhes o restaurante, o dia e a hora, e a mesa fica reservada.", "preco": "Reserva feita na app", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-beleza": {"nome": "Beleza", "img": "assets/novo/cat-beleza.webp", "txt": "Barbearias e salões da Guarda com marcação pela app. Estamos a preparar as primeiras casas.", "preco": "Em breve", "link": "beleza.html", "botao": "Saber mais"}, "i-casa": {"nome": "Casa e manutenção", "img": "assets/novo/cat-casa.webp", "txt": "Montagens, pequenas reparações, jardim e pequenas mudanças, com profissionais da Guarda.", "preco": "Descreves o trabalho e recebes o preço na app", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-festas": {"nome": "Festas", "img": "assets/novo/cat-festas.webp", "txt": "Salgados, doces e bolos com data marcada, para o aniversário ou para a festa lá de casa.", "preco": "Cento de salgados 52,50 € · Pudim de leite 26,25 €", "link": "festas.html", "botao": "Ver o que há"}, "i-lavagem": {"nome": "Lavagem auto", "img": "assets/novo/cat-lavagem_auto.webp", "txt": "Vamos buscar o carro, lavamos e devolvemos-to limpo. Não perdes tempo nenhum.", "preco": "Exterior 12 € · Completa 20 €", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}, "i-online": {"nome": "Loja Online", "img": "assets/novo/cat-lojas.webp", "txt": "Produtos da loja online do Bora, enviados pelo correio.", "preco": "Portes e prazos na ficha de cada produto", "link": "https://app.boraguarda.com", "botao": "Abrir na app"}}, "amigo": {"hamburguer": {"p": "Apetece-me um hambúrguer. O que há?", "r": ["Na Boom! Burger, aqui na Guarda, o Clássico custa 11,55 € e o Bombástico 13,65 €.", "Queres que ponha um no carrinho? A entrega até 4 km custa 2,50 €."]}, "receita": {"p": "Preciso de um remédio com receita.", "r": ["Isso trata-se com um Favor: o estafeta passa em tua casa para levar a receita, vai à farmácia e traz-te o remédio.", "O Favor custa 6 € e a paragem em tua casa mais 2 €. Abro-te o pedido?"]}, "limpeza": {"p": "Quero a casa limpa esta semana.", "r": ["Marcas na app o dia e a hora, e uma profissional da Guarda vai a tua casa.", "Um T2 fica em 45 € e podes cancelar sem custos até 24 horas antes. Ajudo-te a marcar?"]}, "jantar": {"p": "Não sei o que jantar.", "r": ["Que tal sushi? Há o Jyosmi e o Fuku. Ou um kebab no Doner Kebab, atrás da Sé.", "Diz-me o que te apetece e eu mostro-te o que está aberto agora."]}}}</script>
+<script src="assets/novo/inicio.js?v=20261127"></script>
 </body>
 </html>

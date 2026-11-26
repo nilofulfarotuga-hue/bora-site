@@ -3,3 +3,7 @@
 # URL acabado em .html para a versao limpa, e uma reescrita que aponta para .html
 # morre nesse redireccionamento (apanhado a 24/09/2026 — dava 404).
 /verificar/*  /verificar/  200
+
+# TVDE fechado a 04/11/2026: a página das viagens passa a encaminhar para o início.
+/viagens  /  301
+/viagens.html  /  301

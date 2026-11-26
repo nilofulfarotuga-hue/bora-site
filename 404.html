@@ -2,76 +2,62 @@
 <html lang="pt-PT">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página não encontrada — Bora</title>
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#0B0F0D">
-<link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="description" content="Esta página não existe.">
+<link rel="canonical" href="https://boraguarda.com/404">
+<meta name="theme-color" content="#16A34A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Página não encontrada — Bora">
+<meta property="og:description" content="Esta página não existe.">
+<meta property="og:url" content="https://boraguarda.com/404">
+<meta property="og:image" content="https://boraguarda.com/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/bora.css">
-<!--
-  Um 404 a sério existe por duas razões.
-  A primeira e obvia: quem se engana no endereco tem de ter por onde ir.
-  A segunda e para o Cloudflare Pages parar de devolver 200 com a pagina do
-  site para enderecos que nao existem — que e o que fazia o codigo de resposta
-  mentir a quem audita. (PADRAO_BORA 3.3 · site-premio 2026-08-29)
--->
-<style>
-  .quatro{min-height:78vh;display:grid;place-items:center;text-align:center;
-          padding:60px 20px;
-          background:radial-gradient(900px 520px at 50% 10%,rgba(22,163,74,.20),transparent 62%)}
-  .quatro .num{font-size:clamp(4rem,16vw,9rem);font-weight:900;letter-spacing:-.06em;
-               line-height:1;color:var(--verde-claro);margin-bottom:8px}
-  .quatro h1{font-size:clamp(1.5rem,4.4vw,2.4rem);margin-bottom:14px}
-  .quatro p{color:var(--texto-2);max-width:46ch;margin:0 auto 30px}
-  .saltos{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  :focus-visible{outline:3px solid var(--laranja);outline-offset:3px;border-radius:8px}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/novo/bora.css?v=20261127">
 </head>
 <body>
-
-<header class="topo">
-  <a class="marca" href="/">
-    <img src="/assets/img/bora_logo.png" alt="Bora" width="40" height="40">
-    <span>Bora</span>
-  </a>
-  <nav class="menu">
-    <a href="/viagens">Viagens</a>
-    <a href="/entregas">Entregas</a>
-    <a href="/beleza">Beleza</a>
-    <a href="/festas">Festas</a>
-    <a href="/mais">E ainda</a>
-    <a href="/trabalhos">Trabalhos</a>
-    <a href="/ser-parceiro">Ser parceiro</a>
-  </nav>
-  <a class="btn btn-p pequeno" href="https://app.boraguarda.com" rel="noopener">Pedir pelo site</a>
-</header>
-
-<main class="quatro">
-  <div>
-    <div class="num">404</div>
-    <h1>Esta página não existe.</h1>
-    <p>Ou mudou de sítio, ou o endereço veio com um engano pelo caminho.
-    Aqui em baixo estão os caminhos que existem mesmo.</p>
-    <div class="saltos">
-      <a class="btn btn-p" href="/">Início</a>
-      <a class="btn btn-s" href="/entregas">Entregas</a>
-      <a class="btn btn-s" href="/viagens">Viagens</a>
-      <a class="btn btn-s" href="/beleza">Beleza</a>
-      <a class="btn btn-s" href="/trabalhos">Sites que fizemos</a>
-      <a class="btn btn-s" href="/faq.html">Perguntas frequentes</a>
+<header class="topo solido" id="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html" aria-label="Bora, início"><img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290"></a>
+    <nav class="nav" aria-label="Principal"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a></nav>
+    <div class="topo-acoes">
+      <a class="btn btn-site" href="https://app.boraguarda.com">Pedir pelo site</a>
+      <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-404">Descarregar</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
-</main>
-
-<footer class="rodape">
+</header>
+<div class="gaveta" id="gaveta"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a><a href="https://app.boraguarda.com">Pedir pelo site</a></div>
+<main><section class="cabeca" data-marco-topo><div class="wrap"><h1>Esta página não existe.</h1><p>Mas a Guarda inteira está a um toque.</p><div class="portas" data-portas-topo>
+  <div class="porta"><a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-404"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>Descarregar a app</a><small>Grátis no iPhone e no Android</small></div>
+  <div class="porta"><a class="btn btn-claro" href="https://app.boraguarda.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Pedir pelo site</a><small>No computador, sem instalar nada</small></div>
+</div><p style="margin-top:20px"><a href="index.html" style="color:#fff">← Voltar ao início</a></p></div></section></main><footer>
   <div class="wrap">
-    <div class="rod-fim">© 2026 Bora · Guarda, Portugal ·
-      <a href="mailto:suporte@boraguarda.com">suporte@boraguarda.com</a></div>
+    <div class="rod">
+      <div>
+        <img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290" loading="lazy">
+        <p>Entregas, compras e serviços na Guarda, numa app só.</p>
+      </div>
+      <div><h4>Pedir</h4><ul><li><a href="entregas.html">Lojas e entregas</a></li><li><a href="mais.html">Serviços</a></li><li><a href="festas.html">Festas</a></li><li><a href="https://app.boraguarda.com">Pedir pelo site</a></li><li><a href="https://boraguarda.com/baixar?de=site-rodape-404">Descarregar a app</a></li></ul></div>
+      <div><h4>Bora</h4><ul><li><a href="index.html#amigo">Amigo Bora</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="ser-parceiro.html">Ser parceiro</a></li><li><a href="estafetas.html">Ser estafeta</a></li><li><a href="faq.html">Perguntas frequentes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:suporte@boraguarda.com">suporte@boraguarda.com</a></li><li><a href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20Bora%20App">WhatsApp 937 501 673</a></li><li><a href="termos.html">Termos</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="https://www.livroreclamacoes.pt/Inicio/">Livro de Reclamações</a></li></ul></div>
+    </div>
+    <div class="rod-fim"><span>© 2026 Bora · Feito na Guarda</span><span>Este site foi feito por nós. Queres um assim para o teu negócio? <a href="orcamento.html">Pede orçamento</a></span></div>
   </div>
 </footer>
+<div class="barra" id="barra">
+  <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-barra-404">Descarregar</a>
+  <a class="btn btn-verde" href="https://app.boraguarda.com">Pedir pelo site</a>
+</div>
+<script src="assets/novo/bora.js?v=20261127"></script>
 </body>
 </html>

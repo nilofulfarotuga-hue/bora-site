@@ -1,208 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="google-site-verification" content="XH-OlVmaCAXTHNgvuSKs7YBpsB6Feyr96xJnFofQtgE" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ganha Dinheiro como Estafeta Bora na Guarda</title>
-<meta name="description" content="Torna-te estafeta ou motorista TVDE do Bora App na Guarda. Horário flexível, ganhos por entrega e viagem, app dedicada.">
-<link rel="canonical" href="https://boraguarda.com/estafetas.html">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Bora App">
-<meta property="og:title" content="Ganha Dinheiro como Estafeta Bora na Guarda">
-<meta property="og:description" content="Entregas e viagens TVDE na Guarda. Horário flexível e ganhos por entrega.">
-<meta property="og:image" content="https://boraguarda.com/assets/img/og-image.png">
-<meta property="og:url" content="https://boraguarda.com/estafetas.html">
-<meta property="og:locale" content="pt_PT">
-
-<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-<link rel="manifest" href="manifest.json">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ser estafeta do Bora na Guarda</title>
+<meta name="description" content="Faz entregas na Guarda com o Bora, ao teu ritmo. Requisitos e como começar.">
+<link rel="canonical" href="https://boraguarda.com/estafetas">
 <meta name="theme-color" content="#16A34A">
-
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_PT">
+<meta property="og:title" content="Ser estafeta do Bora na Guarda">
+<meta property="og:description" content="Faz entregas na Guarda com o Bora, ao teu ritmo. Requisitos e como começar.">
+<meta property="og:url" content="https://boraguarda.com/estafetas">
+<meta property="og:image" content="https://boraguarda.com/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="assets/css/custom.css">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Início", "item": "https://boraguarda.com/" },
-    { "@type": "ListItem", "position": 2, "name": "Estafetas", "item": "https://boraguarda.com/estafetas.html" }
-  ]
-}
-</script>
+<link rel="stylesheet" href="assets/novo/bora.css?v=20261127">
 </head>
-<body class="text-gray-800">
-
-<header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur shadow-sm">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-    <a href="index.html" class="flex items-center gap-2">
-      <img src="assets/img/bora_logo.png" alt="Bora App" class="h-9 w-auto">
-    </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
-      <a href="index.html#inicio" class="hover:text-[#16A34A] transition">Início</a>
-      <a href="index.html#categorias" class="hover:text-[#16A34A] transition">Categorias</a>
-      <a href="index.html#como-funciona" class="hover:text-[#16A34A] transition">Como Funciona</a>
-      <a href="parceiros.html" class="hover:text-[#16A34A] transition">Parceiros</a>
-      <a href="estafetas.html" class="text-[#16A34A]">Estafetas</a>
-      <a href="faq.html" class="hover:text-[#16A34A] transition">FAQ</a>
-    </nav>
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- CTA principal — nunca escondido, nem a 390px. -->
-      <a href="https://app.boraguarda.com" target="_blank" rel="noopener"
-         class="inline-flex items-center gap-1.5 bg-[#16A34A] hover:bg-[#065F46] text-white font-bold text-sm sm:text-base px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full transition shadow-md shadow-green-600/25 whitespace-nowrap">
-        <i data-lucide="shopping-bag" class="w-4 h-4"></i> Pedir pelo site
-      </a>
-      <a href="index.html#download" class="hidden sm:inline-flex items-center gap-2 border-2 border-[#16A34A] text-[#16A34A] hover:bg-[#16A34A] hover:text-white font-semibold px-5 py-2 rounded-full transition">
-        📲 Baixar a App
-      </a>
-      <button id="menu-btn" class="md:hidden p-2" aria-label="Abrir menu">
-        <i data-lucide="menu" class="w-6 h-6 text-gray-700"></i>
+<body>
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="marca" href="index.html" aria-label="Bora, início"><img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290"></a>
+    <nav class="nav" aria-label="Principal"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a></nav>
+    <div class="topo-acoes">
+      <a class="btn btn-site" href="https://app.boraguarda.com">Pedir pelo site</a>
+      <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-estafetas">Descarregar</a>
+      <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="gaveta" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
   </div>
 </header>
-
-<div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-40 md:hidden"></div>
-<div id="mobile-drawer" class="fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-xl md:hidden flex flex-col p-6">
-  <div class="flex justify-end">
-    <button id="drawer-close" aria-label="Fechar menu"><i data-lucide="x" class="w-6 h-6"></i></button>
+<div class="gaveta" id="gaveta"><a href="entregas.html">Lojas</a><a href="mais.html">Serviços</a><a href="index.html#amigo">Amigo</a><a href="parceiros.html">Parceiros</a><a href="estafetas.html">Estafetas</a><a href="faq.html">Ajuda</a><a href="https://app.boraguarda.com">Pedir pelo site</a></div>
+<main><section class="cabeca" data-marco-topo>
+  <div class="wrap">
+    <p class="migalha"><a href="index.html">Início</a> › Estafetas</p>
+    <h1>Queres ganhar dinheiro a entregar?</h1>
+    <p>Torna-te estafeta do Bora e faz entregas na Guarda, ao teu ritmo.</p>
+    <span data-portas-topo></span>
   </div>
-  <nav class="flex flex-col gap-6 mt-8 text-lg font-medium text-gray-800">
-    <a href="index.html#inicio">Início</a>
-    <a href="index.html#categorias">Categorias</a>
-    <a href="index.html#como-funciona">Como Funciona</a>
-    <a href="parceiros.html">Parceiros</a>
-    <a href="estafetas.html">Estafetas</a>
-    <a href="faq.html">FAQ</a>
-    <a href="https://app.boraguarda.com" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 bg-[#16A34A] text-white font-bold px-5 py-3 rounded-full mt-2">🛍️ Pedir pelo site</a>
-    <a href="index.html#download" class="inline-flex items-center justify-center gap-2 border-2 border-[#16A34A] text-[#16A34A] font-semibold px-5 py-3 rounded-full">📲 Baixar a App</a>
-  </nav>
-</div>
+</section>
 
-<main class="pt-16">
-
-  <section class="bora-hero-gradient py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white bora-fade-in">
-      <h1 class="text-4xl sm:text-5xl font-extrabold mb-6">Queres ganhar dinheiro a entregar ou a conduzir?</h1>
-      <p class="text-lg text-white/90 mb-8 max-w-2xl mx-auto">Torna-te estafeta ou motorista TVDE do Bora App e faz entregas e viagens na Guarda, ao teu ritmo.</p>
-      <a href="mailto:suporte@boraguarda.com?subject=Quero%20ser%20Estafeta%20Bora" class="inline-flex items-center gap-2 bg-white text-[#065F46] font-bold px-6 py-3.5 rounded-full hover:bg-white/90 transition shadow-lg">
-        <i data-lucide="mail" class="w-5 h-5"></i> Contacta-nos
-      </a>
-    </div>
-  </section>
-
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="text-center mb-14">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">Porque entregar com o Bora?</h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <i data-lucide="clock" class="w-8 h-8 text-[#16A34A] mx-auto mb-3"></i>
-        <h3 class="font-bold mb-2">Horário flexível</h3>
-        <p class="text-sm text-gray-600">Liga-te quando quiseres, sem horários fixos.</p>
-      </div>
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <i data-lucide="wallet" class="w-8 h-8 text-[#16A34A] mx-auto mb-3"></i>
-        <h3 class="font-bold mb-2">Ganhos por entrega</h3>
-        <p class="text-sm text-gray-600">Recebe por cada entrega ou viagem que fazes.</p>
-      </div>
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <i data-lucide="headset" class="w-8 h-8 text-[#16A34A] mx-auto mb-3"></i>
-        <h3 class="font-bold mb-2">Apoio da equipa</h3>
-        <p class="text-sm text-gray-600">Suporte sempre que precisares, dentro da app.</p>
-      </div>
-      <div class="bora-card bg-white rounded-2xl p-6 text-center shadow-sm">
-        <i data-lucide="smartphone" class="w-8 h-8 text-[#16A34A] mx-auto mb-3"></i>
-        <h3 class="font-bold mb-2">App dedicada</h3>
-        <p class="text-sm text-gray-600">Aceita pedidos, navega e acompanha ganhos num só sítio.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-white py-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-14">
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-[#065F46] mb-4">Requisitos</h2>
-        <p class="text-gray-600 max-w-2xl mx-auto">Para entregas ou, se fores motorista TVDE licenciado, também para viagens.</p>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-8">
-        <div class="text-center px-6">
-          <i data-lucide="badge-check" class="w-10 h-10 text-[#16A34A] mx-auto mb-4"></i>
-          <h3 class="font-bold mb-2">18+ anos</h3>
-          <p class="text-gray-600 text-sm">Idade mínima para te registares.</p>
-        </div>
-        <div class="text-center px-6">
-          <i data-lucide="bike" class="w-10 h-10 text-[#16A34A] mx-auto mb-4"></i>
-          <h3 class="font-bold mb-2">Veículo próprio</h3>
-          <p class="text-gray-600 text-sm">Bicicleta, moto ou carro (viagens TVDE exigem licença própria).</p>
-        </div>
-        <div class="text-center px-6">
-          <i data-lucide="smartphone" class="w-10 h-10 text-[#16A34A] mx-auto mb-4"></i>
-          <h3 class="font-bold mb-2">Smartphone</h3>
-          <p class="text-gray-600 text-sm">Com internet para usares a app do estafeta/motorista.</p>
-        </div>
-      </div>
-      <div class="text-center mt-14">
-        <a href="mailto:suporte@boraguarda.com?subject=Quero%20ser%20Estafeta%20Bora" class="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#065F46] text-white font-semibold px-6 py-3 rounded-full transition">
-          Contacta-nos <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
-      </div>
-    </div>
-  </section>
-
+<section class="band"><div class="wrap">
+  <h2 style="margin-bottom:22px">Porque entregar com o Bora.</h2>
+  <div class="passos"><div class="passo-c"><b>Horário teu</b><span>Liga-te quando quiseres, sem horários fixos.</span></div><div class="passo-c"><b>Ganhas por entrega</b><span>Recebes por cada pedido, e vês os ganhos do dia na app.</span></div><div class="passo-c"><b>Gente da cidade</b><span>Entregas na Guarda, ruas que conheces.</span></div><div class="passo-c"><b>Apoio da equipa</b><span>Suporte por escrito sempre que precisares.</span></div></div>
+</div></section>
+<section class="band granito"><div class="wrap duas">
+  <div class="caixa"><h3>O que precisas</h3><ul><li>18 anos ou mais.</li><li>Veículo próprio: bicicleta, mota ou carro.</li><li>Telemóvel com internet.</li><li>Os documentos que a app te pede no registo.</li></ul></div>
+  <div class="caixa"><h3>Como começar</h3><p>Fala connosco pelo WhatsApp e explicamos-te tudo. Depois descarregas a app, crias a conta e envias os documentos.</p><div class="contacto-acoes"><a class="btn btn-verde" href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Quero%20ser%20estafeta%20do%20Bora."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2 2.3 4.2 4.6 4.8l1.2-1.2 2 .9c-.3 1.2-1.4 1.9-2.6 1.8-3.4-.4-6.2-3.3-6.6-6.6-.1-1.2.6-2.3 1.8-2.6l.9 2-1.3.9Z"/></svg>Falar por WhatsApp</a><a class="btn btn-linha" href="https://boraguarda.com/baixar?de=site-estafetas">Descarregar a app</a></div></div>
+</div></section>
+<span data-portas-fim></span>
 </main>
-
-<footer class="bg-[#065F46] text-white pt-16 pb-8">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-10">
-    <div class="col-span-2 md:col-span-1">
-      <img src="assets/img/bora_logo.png" class="h-10 w-auto mb-4 brightness-0 invert" alt="Bora App" loading="lazy">
-      <p class="text-sm text-white/70">Tudo o que precisas, num só toque.</p>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Categorias</h4>
-      <ul class="space-y-2 text-sm text-white/80">
-        <li><a href="index.html#categorias" class="hover:text-white">Restaurantes</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Supermercados</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Farmácia</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Viagens</a></li>
-        <li><a href="index.html#categorias" class="hover:text-white">Favores</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Bora</h4>
-      <ul class="space-y-2 text-sm text-white/80">
-        <li><a href="faq.html" class="hover:text-white">FAQ</a></li>
-        <li><a href="termos.html" class="hover:text-white">Termos e Condições</a></li>
-        <li><a href="privacidade.html" class="hover:text-white">Privacidade</a></li>
-        <li><a href="parceiros.html" class="hover:text-white">Ser Parceiro</a></li>
-        <li><a href="estafetas.html" class="hover:text-white">Ser Estafeta</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 class="font-semibold mb-4">Contacto</h4>
-      <p class="text-sm text-white/80"><a href="mailto:suporte@boraguarda.com?subject=Contacto%20Site%20Bora" class="hover:text-white">suporte@boraguarda.com</a></p>
-      <div class="flex gap-4 mt-4">
-        <a href="#" aria-label="Facebook" class="hover:text-white/70"><i data-lucide="facebook" class="w-5 h-5"></i></a>
-        <a href="#" aria-label="Instagram" class="hover:text-white/70"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-      </div>
+<section class="band granito" id="ajuda" aria-labelledby="t-ajuda">
+  <div class="wrap">
+    <div class="cab"><div><h2 id="t-ajuda">Precisas de ajuda?</h2><p class="lead">Respondemos a qualquer hora. Escolhe o caminho que te dá mais jeito.</p></div></div>
+    <div class="ajuda">
+      <a href="https://app.boraguarda.com"><img src="assets/novo/amigo-icone.webp" alt="" width="144" height="144"><b>Na app, a qualquer hora</b><span>O botão laranja de ajuda e o Amigo respondem 24 horas por dia.</span></a>
+      <a href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20Bora%20App"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.4-5.4A8.5 8.5 0 1 1 21 12Z"/><path d="M9 9.5c.3 2 2.3 4.2 4.6 4.8l1.2-1.2 2 .9c-.3 1.2-1.4 1.9-2.6 1.8-3.4-.4-6.2-3.3-6.6-6.6-.1-1.2.6-2.3 1.8-2.6l.9 2-1.3.9Z"/></svg><b>WhatsApp do Bora</b><span>937 501 673. A equipa da Guarda responde por escrito.</span></a>
+      <a href="mailto:suporte@boraguarda.com?subject=Ajuda%20Bora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><b>Email</b><span>suporte@boraguarda.com</span></a>
+      <a href="faq.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.5V14M12 17.2v.3"/></svg><b>Perguntas frequentes</b><span>Entregas, pagamentos, favores, limpeza e mais.</span></a>
     </div>
   </div>
-  <div class="text-center text-xs text-white/60 mt-12 border-t border-white/10 pt-6">
-    <p>Bora App — serviço de entregas, viagens e reservas na cidade da Guarda, Portugal.</p>
-    <p class="mt-1">© 2026 Bora App · Guarda, Portugal · Todos os direitos reservados</p>
+</section>
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div>
+        <img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290" loading="lazy">
+        <p>Entregas, compras e serviços na Guarda, numa app só.</p>
+      </div>
+      <div><h4>Pedir</h4><ul><li><a href="entregas.html">Lojas e entregas</a></li><li><a href="mais.html">Serviços</a></li><li><a href="festas.html">Festas</a></li><li><a href="https://app.boraguarda.com">Pedir pelo site</a></li><li><a href="https://boraguarda.com/baixar?de=site-rodape-estafetas">Descarregar a app</a></li></ul></div>
+      <div><h4>Bora</h4><ul><li><a href="index.html#amigo">Amigo Bora</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="ser-parceiro.html">Ser parceiro</a></li><li><a href="estafetas.html">Ser estafeta</a></li><li><a href="faq.html">Perguntas frequentes</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:suporte@boraguarda.com">suporte@boraguarda.com</a></li><li><a href="https://wa.me/351937501673?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20Bora%20App">WhatsApp 937 501 673</a></li><li><a href="termos.html">Termos</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="https://www.livroreclamacoes.pt/Inicio/">Livro de Reclamações</a></li></ul></div>
+    </div>
+    <div class="rod-fim"><span>© 2026 Bora · Feito na Guarda</span><span>Este site foi feito por nós. Queres um assim para o teu negócio? <a href="orcamento.html">Pede orçamento</a></span></div>
   </div>
 </footer>
-
-<script src="https://unpkg.com/lucide@latest"></script>
-<script>lucide.createIcons();</script>
-<script src="assets/js/main.js"></script>
+<div class="barra" id="barra">
+  <a class="btn btn-laranja" href="https://boraguarda.com/baixar?de=site-barra-estafetas">Descarregar</a>
+  <a class="btn btn-verde" href="https://app.boraguarda.com">Pedir pelo site</a>
+</div>
+<script src="assets/novo/bora.js?v=20261127"></script>
 </body>
 </html>
