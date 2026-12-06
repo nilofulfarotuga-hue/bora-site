@@ -37,6 +37,7 @@ mkdir -p "$STAGE"
 for f in index.html app.html estafetas.html faq.html parceiros.html privacidade.html termos.html \
          viagens.html entregas.html beleza.html festas.html mais.html ser-parceiro.html \
          trabalhos.html orcamento.html 404.html \
+         bora-mais.html anunciar.html trabalhar.html \
          baixar-pagina.html secretario.html \
          manifest.json robots.txt sitemap.xml; do
   [ -f "$f" ] && cp "$f" "$STAGE"/
@@ -55,15 +56,18 @@ done
 # site: so chega la quem tiver o link.
 [ -d avenca ] && cp -r avenca "$STAGE"/avenca
 # _redirects e _headers vao SEM fim de linha do Windows. O Cloudflare Pages le o
-# _redirects linha a linha: com CRLF o estado fica "200", a regra e descartada em
+# _redirects linha a linha: com CRLF o estado fica "200\r", a regra e descartada em
 # silencio, e /verificar/<token> respondia 404 enquanto /verificar/?t=<token> dava 200
-# (apanhado a 24/09/2026). Tirar o  aqui garante isto mesmo que o checkout seja Windows.
-[ -f _redirects ] && tr -d '' < _redirects > "$STAGE"/_redirects
+# (apanhado a 24/09/2026). Tirar o \r aqui garante isto mesmo que o checkout seja Windows.
+[ -f _redirects ] && tr -d '\r' < _redirects > "$STAGE"/_redirects
 # _headers (Cache-Control das /provas, 2026-09-05): sem esta linha a copia
 # filtrada publicava o site SEM as regras de cache — o Danilo via a versao de
 # ontem depois de um deploy novo. (fecho-manha-2026-09-24)
-[ -f _headers ] && tr -d '' < _headers > "$STAGE"/_headers
+[ -f _headers ] && tr -d '\r' < _headers > "$STAGE"/_headers
 [ -d loja ]  && cp -r loja  "$STAGE"/loja
+# B40 (06/12/2026): centro de ajuda e versao inglesa (geradas por tools/site-novo/gerar_b40.py)
+[ -d ajuda ] && cp -r ajuda "$STAGE"/ajuda
+[ -d en ]    && cp -r en    "$STAGE"/en
 [ -d dados ] && cp -r dados "$STAGE"/dados
 # provas/ — capturas do trabalho para a Claude.ai ver (noindex na meta,
 # PERMITIDA no robots; regra do Bloco A3, 2026-08-31)

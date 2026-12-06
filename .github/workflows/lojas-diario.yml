@@ -1,0 +1,37 @@
+# B40 (06/12/2026): as páginas das lojas (menu e preços) refeitas todos os dias a
+# partir da base do Bora, testadas e publicadas no boraguarda.com.
+#
+# O site publica-se por wrangler (Cloudflare Pages de upload direto), não por push.
+# Este trabalho só publica se o segredo CLOUDFLARE_API_TOKEN existir no GitHub
+# (Settings > Secrets and variables > Actions). Sem ele, gera e testa, e mais nada.
+# Nota: o GitHub só corre horários a partir do ramo por omissão do repositório.
+name: Lojas do site (todos os dias)
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lojas:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: site-novo-2026-11-27
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar as páginas a partir da base
+        run: python tools/site-novo/gerar_b40.py
+      - name: Testar (menu certo, ligações, HTTP 200, fiscal de segurança)
+        run: python tools/site-novo/testar_b40.py
+      - name: Publicar no Cloudflare Pages
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: bash deploy-cloudflare.sh

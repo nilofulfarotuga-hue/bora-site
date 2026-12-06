@@ -63,7 +63,7 @@ def head(titulo, desc, caminho, extra=""):
 '''
 
 NAV = [("Lojas", "entregas.html"), ("Serviços", "mais.html"), ("Amigo", "index.html#amigo"),
-       ("Parceiros", "parceiros.html"), ("Estafetas", "estafetas.html"), ("Ajuda", "faq.html")]
+       ("Parceiros", "parceiros.html"), ("Estafetas", "estafetas.html"), ("Ajuda", "ajuda/index.html")]
 
 def cabecalho(solido=False, ref="topo"):
     nav = "".join(f'<a href="{h}">{t}</a>' for t, h in NAV)
@@ -98,7 +98,7 @@ def bloco_ajuda():
       <a href="{APP}"><img src="assets/novo/amigo-icone.webp" alt="" width="144" height="144"><b>Na app, a qualquer hora</b><span>O botão laranja de ajuda e o Amigo respondem 24 horas por dia.</span></a>
       <a href="{wa('Olá! Preciso de ajuda com o Bora App')}">{IC["whats"]}<b>WhatsApp do Bora</b><span>937 501 673. A equipa da Guarda responde por escrito.</span></a>
       <a href="mailto:{EMAIL}?subject=Ajuda%20Bora">{IC["mail"]}<b>Email</b><span>{EMAIL}</span></a>
-      <a href="faq.html">{IC["faq"]}<b>Perguntas frequentes</b><span>Entregas, pagamentos, favores, limpeza e mais.</span></a>
+      <a href="ajuda/index.html">{IC["faq"]}<b>Centro de ajuda</b><span>Entregas, pagamentos, cancelamentos, serviços e mais.</span></a>
     </div>
   </div>
 </section>
@@ -113,10 +113,10 @@ def rodape(ref):
         <p>Entregas, compras e serviços na Guarda, numa app só.</p>
       </div>
       <div><h4>Pedir</h4><ul><li><a href="entregas.html">Lojas e entregas</a></li><li><a href="mais.html">Serviços</a></li><li><a href="festas.html">Festas</a></li><li><a href="{APP}">Pedir pelo site</a></li><li><a href="{BAIXAR}?de=site-rodape-{ref}">Descarregar a app</a></li></ul></div>
-      <div><h4>Bora</h4><ul><li><a href="index.html#amigo">Amigo Bora</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="ser-parceiro.html">Ser parceiro</a></li><li><a href="estafetas.html">Ser estafeta</a></li><li><a href="faq.html">Perguntas frequentes</a></li></ul></div>
-      <div><h4>Contacto</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa('Olá! Preciso de ajuda com o Bora App')}">WhatsApp 937 501 673</a></li><li><a href="termos.html">Termos</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="{LIVRO}">Livro de Reclamações</a></li></ul></div>
+      <div><h4>Bora</h4><ul><li><a href="index.html#amigo">Amigo Bora</a></li><li><a href="parceiros.html">Parceiros</a></li><li><a href="ser-parceiro.html">Ser parceiro</a></li><li><a href="estafetas.html">Ser estafeta</a></li><li><a href="trabalhar.html">Trabalhar no Bora</a></li><li><a href="anunciar.html">Anunciar no Bora</a></li><li><a href="bora-mais.html">Bora+</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="ajuda/index.html">Centro de ajuda</a></li><li><a href="faq.html">Perguntas frequentes</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{wa('Olá! Preciso de ajuda com o Bora App')}">WhatsApp 937 501 673</a></li><li><a href="termos.html">Termos</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="{LIVRO}">Livro de Reclamações</a></li></ul></div>
     </div>
-    <div class="rod-fim"><span>© 2026 Bora · Feito na Guarda</span><span>Este site foi feito por nós. Queres um assim para o teu negócio? <a href="orcamento.html">Pede orçamento</a></span></div>
+    <div class="rod-fim"><span>© 2026 Bora · Feito na Guarda · <a href="en/index.html" hreflang="en" lang="en">English</a></span><span>Este site foi feito por nós. Queres um assim para o teu negócio? <a href="orcamento.html">Pede orçamento</a></span></div>
   </div>
 </footer>
 <div class="barra" id="barra">
@@ -140,7 +140,18 @@ def cabeca(titulo, texto, migalha, ref, com_portas=True):
 </section>
 '''
 
+# Páginas com versão inglesa (geradas por gerar_b40.py). Caminho limpo PT -> EN.
+EN_PAR = {"index.html": "en/", "entregas.html": "en/stores", "mais.html": "en/services",
+          "ser-parceiro.html": "en/partners", "estafetas.html": "en/couriers", "faq.html": "en/help"}
+
+def hreflang(pt, en):
+    return (f'<link rel="alternate" hreflang="pt-PT" href="https://boraguarda.com/{pt}">\n'
+            f'<link rel="alternate" hreflang="en" href="https://boraguarda.com/{en}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="https://boraguarda.com/{pt}">\n')
+
 def pagina(nome, titulo, desc, corpo, ref, scripts="", extra_head=""):
+    if nome in EN_PAR:
+        extra_head = hreflang("" if nome == "index.html" else nome.replace(".html", ""), EN_PAR[nome]) + extra_head
     doc = head(titulo, desc, "" if nome == "index.html" else nome.replace(".html", ""), extra_head) + corpo + fim(scripts)
     (RAIZ / nome).write_text(doc, encoding="utf-8")
     print("escrito", nome, len(doc))
@@ -471,11 +482,24 @@ def festas():
     pagina("festas.html", "Festas por encomenda na Guarda — Bora", "Salgados, doces e bolos por encomenda na Guarda, com data marcada, pela app Bora.", corpo, "festas")
 
 # ---------------------------------------------------------------- parceiros
+def menus_parceiros():
+    """Ligações às páginas de menu (loja/<slug>.html), geradas todos os dias por
+    gerar_b40.py a partir da base. Sem o ficheiro de dados, não aparece nada."""
+    f = RAIZ / "dados" / "lojas-menu.json"
+    if not f.exists():
+        return ""
+    lojas = json.loads(f.read_text(encoding="utf-8")).get("lojas", [])
+    if not lojas:
+        return ""
+    links = "".join(f'<a href="loja/{E(l["slug"])}.html">{E(l["name"])}</a>' for l in lojas)
+    return f'<div class="tambem"><p>O menu e os preços de cada casa:</p><div class="pilulas">{links}</div></div>'
+
 def parceiros():
     cards = "".join(f'<a class="loja" href="{loja_url(i)}"><img src="assets/novo/{img}" alt="{E(n)}" width="240" height="240" loading="lazy"><div><b>{E(n)}</b><span>{E(l)}</span><em>Ver a loja →</em></div></a>' for i, n, l, img in PARCEIROS)
     corpo = cabecalho(ref="parceiros") + "<main>" + cabeca("Os parceiros do Bora.",
         "Casas da Guarda com a loja inteira na app. Cada pedido feito aqui é dinheiro que fica na cidade.", "Parceiros", "parceiros", com_portas=False) + f'''
 <section class="band"><div class="wrap"><div class="lojas">{cards}</div>
+{menus_parceiros()}
 <div class="contacto-acoes" style="margin-top:32px"><a class="btn btn-verde" href="entregas.html">Ver todas as lojas</a><a class="btn btn-linha" href="ser-parceiro.html">Quero ser parceiro</a></div></div></section>
 </main>
 ''' + bloco_ajuda() + rodape("parceiros")
