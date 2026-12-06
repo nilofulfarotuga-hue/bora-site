@@ -686,7 +686,7 @@ def refrescar_moldura():
 def sitemap(lojas):
     hoje = datetime.date.today().isoformat()
     urls = ["", "entregas", "mais", "festas", "parceiros", "ser-parceiro", "estafetas", "faq", "beleza",
-            "bora-mais", "anunciar", "trabalhar", "ajuda/"] + [f"ajuda/{a[0]}" for a in ARTIGOS] + \
+            "bora-mais", "anunciar", "trabalhar", "trabalhos", "orcamento", "ajuda/"] + [f"ajuda/{a[0]}" for a in ARTIGOS] + \
            ["en/", "en/stores", "en/services", "en/partners", "en/couriers", "en/help"] + \
            [f"loja/{l['slug']}" for l in lojas] + ["termos", "privacidade"]
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
