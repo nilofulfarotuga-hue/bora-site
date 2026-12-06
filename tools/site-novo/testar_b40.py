@@ -9,10 +9,15 @@
 4. HTTP 200 das páginas novas num servidor local.
 5. Fiscal de segurança: nenhuma chave secreta, nenhum e-mail ou telefone que não seja do Bora,
    nada do Guarda FC, nada de "só o Bora tem".
+6. Morada: lojas sem montra (festas ou na lista de exclusão) não publicam morada, GPS nem mapa.
+7. Deploy: `bash -n deploy-cloudflare.sh` passa e a cópia do _redirects/_headers (com CRLF)
+   sai com as linhas todas, sem \r e com as regras ativas.
 Sai com código 1 se alguma coisa falhar.
 """
 import base64
 import functools
+import subprocess
+import tempfile
 import html
 import http.server
 import json
@@ -240,12 +245,69 @@ def teste_fiscal():
             ok(texto_mau.search(s) is None, f"{rel}: sem 'só o Bora tem' nem Guarda FC")
 
 
+# ───────────────────────── 6. morada privada ─────────────────────────
+
+def teste_morada():
+    print("6. Morada de lojas sem montra")
+    loja = {"id": "festas-exemplo", "name": "Festas Exemplo", "slug": "festas-exemplo", "category": "festas",
+            "address": "Rua Privada 9, 2, 6300-000 Guarda", "lat": 40.5, "lng": -7.2,
+            "seccoes": [{"nome": "Salgados", "itens": [{"name": "Coxinha", "description": "", "price": 0.8}]}]}
+    escrito = {}
+    original = B.escrever
+    B.escrever = lambda nome, doc: escrito.__setitem__(nome, doc)
+    try:
+        B.pagina_loja(B.tirar_morada_privada(dict(loja)), "2026-12-06")
+    finally:
+        B.escrever = original
+    doc = escrito.get("loja/festas-exemplo.html", "")
+    ok(bool(doc), "a página de festas de exemplo foi gerada")
+    ok("Rua Privada" not in doc and "Onde fica" not in doc and "google.com/maps" not in doc,
+       "festas: sem morada nem mapa no HTML")
+    ok(all("address" not in o and "geo" not in o for o in lds(doc)), "festas: sem address nem geo no JSON-LD")
+    dados = json.loads((RAIZ / "dados" / "lojas-menu.json").read_text(encoding="utf-8"))
+    for l in dados["lojas"]:
+        if l.get("category") in B.SEM_MORADA_CATEGORIAS or str(l.get("id")) in B.SEM_MORADA_IDS:
+            ok(not any(k in l for k in ("address", "lat", "lng")), f"{l['name']}: sem morada em dados/lojas-menu.json")
+            p = RAIZ / "loja" / (l["slug"] + ".html")
+            d = p.read_text(encoding="utf-8") if p.exists() else ""
+            ok("Onde fica" not in d and all("address" not in o and "geo" not in o for o in lds(d)),
+               f"{l['name']}: página sem morada nem GPS")
+
+
+# ───────────────────────── 7. script de deploy ─────────────────────────
+
+def teste_deploy():
+    print("7. Script de deploy")
+    script = RAIZ / "deploy-cloudflare.sh"
+    r = subprocess.run(["bash", "-n", str(script)], capture_output=True, text=True)
+    ok(r.returncode == 0, "bash -n deploy-cloudflare.sh" + (f" ({r.stderr.strip()})" if r.returncode else ""))
+    linhas = [x for x in script.read_text(encoding="utf-8").splitlines()
+              if re.match(r"\[ -f _(redirects|headers) \] && tr -d ", x)]
+    ok(len(linhas) == 2, "o deploy copia _redirects e _headers com tr -d")
+    for nome in ("_redirects", "_headers"):
+        orig = (RAIZ / nome).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / nome).write_bytes(orig.replace("\n", "\r\n").encode("utf-8"))  # como num checkout Windows
+            (Path(t) / "stage").mkdir()
+            cmd = "\n".join(linhas)
+            subprocess.run(["bash", "-c", cmd], cwd=t, env={"STAGE": "stage", "PATH": "/usr/bin:/bin"}, check=False)
+            f = Path(t) / "stage" / nome
+            saida = f.read_text(encoding="utf-8") if f.exists() else ""
+        ok(saida == orig, f"{nome}: cópia igual ao original, sem \\r ({len(saida.splitlines())} linhas)")
+        ativas = [x for x in saida.splitlines() if x.strip() and not x.lstrip().startswith("#")]
+        ok(len(ativas) >= 2, f"{nome}: {len(ativas)} regras ativas depois da cópia")
+    red = (RAIZ / "_redirects").read_text(encoding="utf-8")
+    ok("/viagens  /  301" in red and "/verificar/*  /verificar/  200" in red, "_redirects mantém /viagens e /verificar")
+
+
 if __name__ == "__main__":
     teste_exemplo()
     teste_reais()
     teste_links()
     teste_http()
     teste_fiscal()
+    teste_morada()
+    teste_deploy()
     print()
     if FALHAS:
         print("%d FALHA(S)" % len(FALHAS))

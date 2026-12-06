@@ -15,7 +15,9 @@ O que escreve (na raiz do bora-site):
   - parceiros.html e as páginas da moldura comum (rodapé com as ligações novas)
   - sitemap.xml
 
-Corre todos os dias pela GitHub Action `.github/workflows/lojas-diario.yml`.
+Pensado para correr todos os dias pela GitHub Action `.github/workflows/lojas-diario.yml`
+(só corre quando esse ficheiro estiver no ramo por omissão `main` e o segredo
+CLOUDFLARE_API_TOKEN existir; até lá corre-se à mão).
 
 Chave: a chave PUBLICÁVEL do Supabase (a mesma que a página /verificar já publica,
 só lê o que a app mostra a qualquer pessoa). Pode vir de SUPABASE_PUBLISHABLE_KEY.
@@ -97,6 +99,19 @@ def e_teste(loja):
     return "demo" in alvo or "teste" in alvo or "test " in alvo
 
 
+# Lojas sem montra (encomendas feitas em casa, como as de festas): a morada e as
+# coordenadas são da pessoa, não de uma loja aberta ao público. Nunca vão para o site.
+SEM_MORADA_CATEGORIAS = {"festas"}
+SEM_MORADA_IDS = {"sabores-brasil-guarda"}
+
+
+def tirar_morada_privada(l):
+    if l.get("category") in SEM_MORADA_CATEGORIAS or str(l.get("id")) in SEM_MORADA_IDS:
+        for k in ("address", "lat", "lng"):
+            l.pop(k, None)
+    return l
+
+
 def recolher():
     """Lojas parceiras que a app mostra a toda a gente, com o menu."""
     lojas = rest(
@@ -126,6 +141,7 @@ def recolher():
             ordem.setdefault(cat, i)
         if not seccoes:
             continue
+        tirar_morada_privada(l)
         l["slug"] = slug(l["name"])
         l["seccoes"] = [{"nome": c, "itens": seccoes[c]} for c in sorted(seccoes, key=lambda c: ordem[c])]
         saida.append(l)
@@ -337,7 +353,7 @@ ARTIGOS = [
     ("lojas-parceiras", "Para lojas e restaurantes", "Pôr o teu negócio no Bora e o que esperar.", [
         ("Quanto custa entrar?", "Não há mensalidade nem taxa de adesão. O Bora só ganha quando vendes, e as condições ficam por escrito antes de começares."),
         ("Quem monta a loja na app?", "Nós. Montamos a tua loja com os teus produtos, fotos e preços, e ajustamos o que for preciso."),
-        ("A minha loja aparece no Google?", "Cada loja parceira tem uma página neste site com o menu e os preços, atualizada todos os dias a partir da app."),
+        ("A minha loja aparece no Google?", "Cada loja parceira tem uma página neste site com o menu e os preços tirados da app, e mostra a data da última atualização."),
         ("Posso anunciar no Bora?", 'Os anúncios pagos ainda não abriram. Vê a página <a href="anunciar.html">Anunciar no Bora</a>.'),
         ("Como começo?", 'Vê <a href="ser-parceiro.html">Ser parceiro</a> e fala connosco por escrito.'),
     ]),
@@ -409,7 +425,7 @@ def anunciar():
         [("Anunciar no Bora", None)], "anunciar") + f'''
 <section class="band"><div class="wrap duas">
   <div class="caixa"><h3>Anúncios na app</h3>{em_breve("Destaques pagos dentro da app, no início e nas categorias. Ainda não abriram. Se queres ser dos primeiros, deixa o teu contacto e avisamos-te quando houver preços.")}</div>
-  <div class="caixa"><h3>O que já tens sem pagar nada</h3><ul><li>A tua loja na app, montada por nós.</li><li>Uma página neste site com o teu menu e os teus preços, atualizada todos os dias, para quem te procura no Google.</li><li>Sem mensalidade nem taxa de adesão: o Bora só ganha quando vendes.</li></ul><div class="contacto-acoes"><a class="btn btn-linha" href="ser-parceiro.html">Ser parceiro</a></div></div>
+  <div class="caixa"><h3>O que já tens sem pagar nada</h3><ul><li>A tua loja na app, montada por nós.</li><li>Uma página neste site com o teu menu e os teus preços, com a data da última atualização, para quem te procura no Google.</li><li>Sem mensalidade nem taxa de adesão: o Bora só ganha quando vendes.</li></ul><div class="contacto-acoes"><a class="btn btn-linha" href="ser-parceiro.html">Ser parceiro</a></div></div>
 </div></section>
 <section class="band" data-portas-fim><div class="wrap"><div class="baixar"><div><h2>Falamos?</h2><p class="lead">Escreve-nos. Respondemos por escrito, com calma.</p><div class="contacto-acoes"><a class="btn btn-laranja" href="{w}">{G.IC["whats"]}WhatsApp</a><a class="btn btn-linha" href="mailto:{EMAIL}?subject=Anunciar%20no%20Bora">{G.IC["mail"]}{EMAIL}</a></div></div></div></div></section>
 </main>
@@ -611,7 +627,7 @@ def ingles(dados_lojas):
                         "No cost to start. We set up your store in the app, with your products and your photos.",
                         "Partners", "ser-parceiro.html") + f'''
 <section class="band"><div class="wrap duas">
-  <div class="caixa"><h3>What you get</h3><ul><li>New customers from the whole city.</li><li>Local couriers for deliveries.</li><li>Payments by card, MB Way or cash.</li><li>A page on this website with your menu and prices, updated every day.</li></ul></div>
+  <div class="caixa"><h3>What you get</h3><ul><li>New customers from the whole city.</li><li>Local couriers for deliveries.</li><li>Payments by card, MB Way or cash.</li><li>A page on this website with your menu and prices, showing the date of the last update.</li></ul></div>
   <div class="caixa"><h3>What it costs</h3><ul><li>No monthly fee and no joining fee.</li><li>Bora only earns when you sell.</li><li>The terms are put in writing before you start.</li></ul></div>
   <div class="caixa"><h3>Advertising</h3><p><span class="selo-p">Coming soon</span></p><p>Paid highlights inside the app are not open yet.</p></div>
   <div class="caixa"><h3>Let's talk</h3><div class="contacto-acoes"><a class="btn btn-laranja" href="{w}">{G.IC["whats"]}WhatsApp</a><a class="btn btn-linha" href="mailto:{EMAIL}?subject=Partner%20Bora">{G.IC["mail"]}Email</a></div></div>
@@ -695,7 +711,7 @@ def main():
         escrever("dados/lojas-menu.json", json.dumps(dados, ensure_ascii=False, indent=1))
     if a.so_dados:
         return
-    lojas = dados["lojas"]
+    lojas = [tirar_morada_privada(l) for l in dados["lojas"]]
     print("%d lojas, %d artigos" % (len(lojas), sum(len(s["itens"]) for l in lojas for s in l["seccoes"])))
     for l in lojas:
         pagina_loja(l, dados["gerado_em"])
