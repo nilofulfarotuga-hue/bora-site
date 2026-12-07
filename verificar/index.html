@@ -117,7 +117,7 @@
     (d.documentos || []).forEach(function (x) {
       h += '<div class="doc"><span>' + esc(x.rotulo) + '</span><b class="' + esc(x.estado) + '">' + esc(ESTADO[x.estado] || x.estado) + (x.validade ? ' · ' + dia(x.validade) : '') + '</b></div>';
     });
-    h += '<footer>Página de verificação da Bora, operador de plataforma TVDE. Por privacidade, não mostra NIF, morada, apólice nem dados do passageiro.</footer>';
+    h += '<footer>Página de verificação da Bora, operador de plataforma TVDE. Por privacidade, não mostra NIF, morada, apólice nem dados do passageiro.<br>Danilo Fulfaro da Silva - Unipessoal Lda · NIPC 519686233 · Rua do Torreão 14, 6300-610 Guarda<br><span style="display:inline-block;margin-top:10px"><a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener" title="Livro de Reclamações Eletrónico" style="display:inline-block;background:#fff;padding:6px 8px;border-radius:8px;line-height:0"><img src="/assets/img/livro-reclamacoes.png" alt="Livro de Reclamações Eletrónico" width="140" height="58" loading="lazy"></a></span></footer>';
     m.innerHTML = h;
   }).catch(function () {
     m.innerHTML = '<div class="selo mau">Sem ligação à Bora para confirmar. Tente de novo dentro de momentos.</div>';

@@ -302,7 +302,11 @@ def rodape():
         <a href="/termos.html">Termos</a>
       </div>
     </div>
-    <div class="rod-fim">© 2026 Bora · Guarda, Portugal</div>
+    <div class="rod-fim">
+      <div style="margin-bottom:12px"><a href="https://www.livroreclamacoes.pt/inicio" target="_blank" rel="noopener" title="Livro de Reclamações Eletrónico" style="display:inline-block;background:#fff;padding:6px 8px;border-radius:8px;line-height:0"><img src="/assets/img/livro-reclamacoes.png" alt="Livro de Reclamações Eletrónico" width="140" height="58" loading="lazy"></a></div>
+      <div>Danilo Fulfaro da Silva - Unipessoal Lda · NIPC 519686233 · Rua do Torreão 14, 6300-610 Guarda</div>
+      <div>© 2026 Bora · Guarda, Portugal</div>
+    </div>
   </div>
 </footer>
 <script src="/assets/js/bora-anim.js" defer></script>

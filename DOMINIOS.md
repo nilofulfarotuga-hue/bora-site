@@ -14,6 +14,7 @@
 | `app.boraguarda.com` | A app no browser | `bora-app-web` |
 | `mrkebab.boraguarda.com` | Mini-site do Mr Kebab | `mr-kebab` |
 | `festas.boraguarda.com` | Demo da categoria Festas | `demo-festas` |
+| `baresi.boraguarda.com` | Site de oferta da Baresi Pastelaria (Shirley), `noindex` até ela aprovar — 03/12/2026 | `baresi-pastelaria` |
 
 **Os `.pages.dev` continuam todos a servir e não devem ser desligados** — há
 links já enviados a clientes. Cada projecto responde nos dois endereços.
