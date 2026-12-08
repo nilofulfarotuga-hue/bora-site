@@ -527,7 +527,7 @@ def en_rodape(ref):
       <div><img src="assets/novo/bora-logo.webp" alt="Bora" width="520" height="290" loading="lazy"><p>Deliveries, shopping and services in Guarda, in one app.</p></div>
       <div><h4>Order</h4><ul><li><a href="en/stores.html">Stores and delivery</a></li><li><a href="en/services.html">Services</a></li><li><a href="{APP}">Order on the web</a></li><li><a href="{BAIXAR}?de=site-en-rodape-{ref}">Get the app</a></li></ul></div>
       <div><h4>Bora</h4><ul><li><a href="en/partners.html">Become a partner</a></li><li><a href="en/couriers.html">Become a courier</a></li><li><a href="en/help.html">Help</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{w}">WhatsApp 937 501 673</a></li><li><a href="termos.html" hreflang="pt-PT">Terms (Portuguese)</a></li><li><a href="privacidade.html" hreflang="pt-PT">Privacy (Portuguese)</a></li><li><a href="{LIVRO}">Complaints book</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{w}">WhatsApp 937 501 673</a></li><li><a href="termos.html" hreflang="pt-PT">Terms (Portuguese)</a></li><li><a href="regras-checkin.html" hreflang="pt-PT">Daily check-in rules (Portuguese)</a></li><li><a href="privacidade.html" hreflang="pt-PT">Privacy (Portuguese)</a></li><li><a href="{LIVRO}">Complaints book</a></li></ul></div>
     </div>
     <div class="rod-fim"><span>© 2026 Bora · Made in Guarda, Portugal · <a href="index.html" hreflang="pt-PT" lang="pt-PT">Português</a></span></div>
   </div>
@@ -688,7 +688,7 @@ def sitemap(lojas):
     urls = ["", "entregas", "mais", "festas", "parceiros", "ser-parceiro", "estafetas", "faq", "beleza",
             "bora-mais", "anunciar", "trabalhar", "trabalhos", "orcamento", "ajuda/"] + [f"ajuda/{a[0]}" for a in ARTIGOS] + \
            ["en/", "en/stores", "en/services", "en/partners", "en/couriers", "en/help"] + \
-           [f"loja/{l['slug']}" for l in lojas] + ["termos", "privacidade"]
+           [f"loja/{l['slug']}" for l in lojas] + ["regras-checkin", "termos", "privacidade"]
     linhas = ['<?xml version="1.0" encoding="UTF-8"?>',
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:

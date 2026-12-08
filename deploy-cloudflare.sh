@@ -38,7 +38,7 @@ for f in index.html app.html estafetas.html faq.html parceiros.html privacidade.
          entregas.html beleza.html festas.html mais.html ser-parceiro.html \
          trabalhos.html orcamento.html 404.html \
          bora-mais.html anunciar.html trabalhar.html \
-         baixar-pagina.html secretario.html apagar-conta.html \
+         baixar-pagina.html secretario.html apagar-conta.html regras-checkin.html \
          manifest.json robots.txt sitemap.xml; do
   [ -f "$f" ] && cp "$f" "$STAGE"/
 done
