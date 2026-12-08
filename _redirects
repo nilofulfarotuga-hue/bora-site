@@ -4,6 +4,13 @@
 # morre nesse redireccionamento (apanhado a 24/09/2026 — dava 404).
 /verificar/*  /verificar/  200
 
+# /c/<código> — página do convite "ganha 5 € por amigo" (nota-90 A2, publicada 08/12/2026).
+# Os dois .js da pasta servem-se a si próprios; qualquer outro /c/<código> serve a pasta
+# (o alvo é a pasta e não o index.html, pela mesma razão do /verificar acima).
+/c/convite.js  /c/convite.js  200
+/c/config.js  /c/config.js  200
+/c/*  /c/  200
+
 # /viagens — o Bora Motorista (TVDE) fechou a 04/11/2026 (sem licenca do IMT).
 # A pagina viagens.html fica no repo mas sai do deploy; quem tiver o link antigo
 # vai para a pagina inicial. Para reabrir: tirar estas duas linhas e voltar a

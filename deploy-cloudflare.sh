@@ -46,6 +46,9 @@ done
 # /verificar/<token> (motorista TVDE, 2026-09-23): a pagina e a regra que
 # manda qualquer token para ela.
 [ -d verificar ] && cp -r verificar "$STAGE"/verificar
+# /c/<código> — página do convite (08/12/2026): index.html + convite.js + config.js
+# (config.js = endereço e chave PUBLICÁVEL do servidor; nenhuma chave secreta).
+[ -d c ] && cp -r c "$STAGE"/c
 # functions/ (Cloudflare Pages Functions): /baixar conta a visita no servidor e manda
 # o iPhone para a App Store e o Android para a Google Play (30/09/2026). Sem esta
 # linha a funcao nao e publicada e a contagem morre em silencio (foi o que aconteceu
