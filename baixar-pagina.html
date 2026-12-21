@@ -233,6 +233,35 @@
   bApp.href  = APPSTORE;
   bWeb.href  = WEB + '?de=' + encodeURIComponent(de);
 
+  // Panfleto com código (21/12/2026): functions/baixar.js põe data-codigo e data-copia.
+  // Instalar copia o código para a app o preencher no registo; na web vai no endereço.
+  var codigo = document.documentElement.getAttribute('data-codigo');
+  var copia  = document.documentElement.getAttribute('data-copia');
+  if (codigo && copia) {
+    de = 'panfleto-' + codigo.toLowerCase();
+    bPlay.href = PLAY + '&referrer=' + encodeURIComponent(
+      'utm_source=' + de + '&utm_medium=panfleto&utm_campaign=' + codigo);
+    bWeb.href = WEB + '/?c=' + codigo + '&de=' + de;
+    var copiarAntiga = function () {
+      var t = document.createElement('textarea');
+      t.value = copia; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      t.remove();
+    };
+    var instalar = function (ev) {
+      ev.preventDefault();
+      var destino = this.href, foi = false;
+      var ir = function () { if (!foi) { foi = true; location.href = destino; } };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(copia).then(ir, function () { copiarAntiga(); ir(); });
+        setTimeout(ir, 800); // o navegador não respondeu: a loja abre na mesma
+      } else { copiarAntiga(); ir(); }
+    };
+    bPlay.addEventListener('click', instalar);
+    bApp.addEventListener('click', instalar);
+  }
+
   // Que aparelho é este. O iPad novo diz "Macintosh" mas tem ecrã táctil — sem
   // esta segunda condição ia ver os dois botões e o QR como se fosse um PC.
   var ua = navigator.userAgent || '';

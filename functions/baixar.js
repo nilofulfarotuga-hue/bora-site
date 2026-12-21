@@ -22,6 +22,28 @@ function origem(url) {
   return /^[a-z0-9-]{1,48}$/.test(de) ? de : 'directo';
 }
 
+// Panfletos com código (21/12/2026): ?de=panfleto-bora2 mostra SEMPRE a página com o
+// código BORA2, também no telemóvel. Se saltasse logo para a loja, a pessoa nunca via o
+// código e quem entregou o panfleto não ganhava. O botão "Instalar" copia `copia` (a forma
+// que a app sabe ler no registo); no servidor vale o mesmo que `codigo` (_promo_codigo_real).
+const PANFLETOS = {
+  'panfleto-bora1': { codigo: 'BORA1', copia: 'BORA-UM-5EUR' },
+  'panfleto-bora2': { codigo: 'BORA2', copia: 'BORA-DOIS-5EUR' },
+  'panfleto-bora3': { codigo: 'BORA3', copia: 'BORA-TRES-5EUR' },
+};
+
+function comCodigo(html, p) {
+  return html
+    .replace('Escreve o código no carrinho. Uma vez por pessoa.',
+      'O código vai contigo: carrega em Instalar e, ao criares a conta, ele já aparece. Se a app pedir para colar, aceita. Se não aparecer, escreve ' + p.codigo + '. Uma vez por pessoa.')
+    .replace('<li><strong>Escreve BEMVINDO no carrinho</strong> e recebe em casa.</li>',
+      '<li><strong>Os 5 € em tokens entram na tua conta</strong> e usas nos teus pedidos.</li>')
+    .replace('<li><strong>Instala e cria a conta</strong> — leva menos de um minuto.</li>',
+      '<li><strong>Instala e cria a conta</strong> — confirma que o código ' + p.codigo + ' está lá.</li>')
+    .replaceAll('BEMVINDO', p.codigo)
+    .replace('<html lang="pt-PT">', '<html lang="pt-PT" data-codigo="' + p.codigo + '" data-copia="' + p.copia + '">');
+}
+
 function plataforma(ua) {
   if (/android/i.test(ua)) return 'android';
   if (/iphone|ipad|ipod/i.test(ua)) return 'ios';
@@ -69,6 +91,15 @@ export async function onRequest(context) {
   waitUntil(contar(request, de, plat));
 
   const semCache = { 'Cache-Control': 'no-store', 'X-Bora-Origem': de };
+  const panfleto = Object.hasOwn(PANFLETOS, de) ? PANFLETOS[de] : null;
+  if (panfleto) {
+    const base = await env.ASSETS.fetch(new Request(new URL('/baixar-pagina', request.url)));
+    if (base.ok) {
+      return new Response(comCodigo(await base.text(), panfleto), {
+        headers: { ...semCache, 'Content-Type': 'text/html; charset=utf-8' },
+      });
+    }
+  }
   if (plat === 'ios') {
     return Response.redirect(APPSTORE, 302);
   }
