@@ -1,0 +1,587 @@
+[
+{
+"id": "dk-agua",
+"n": "Água 0,5 L",
+"c": "Bebidas",
+"d": "Garrafa de água 0,5 L.",
+"p": 1,
+"app": 1.15,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-agua.jpg"
+},
+{
+"id": "dk-coca-cola",
+"n": "Coca-Cola 33 cl",
+"c": "Bebidas",
+"d": "Lata 33 cl.",
+"p": 1.8,
+"app": 2.07,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-coca-cola.jpg"
+},
+{
+"id": "dk-pepsi",
+"n": "Pepsi 33 cl",
+"c": "Bebidas",
+"d": "Lata 33 cl.",
+"p": 1.8,
+"app": 2.07,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pepsi.jpg"
+},
+{
+"id": "dk-sprite",
+"n": "Sprite 33 cl",
+"c": "Bebidas",
+"d": "Lata 33 cl.",
+"p": 1.8,
+"app": 2.07,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-sprite.jpg"
+},
+{
+"id": "dk-doner-box-grande",
+"n": "Doner Box Grande",
+"c": "Boxes",
+"d": "Caixa com dose extra de carne de kebab e batatas fritas.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-doner-box-grande.jpg"
+},
+{
+"id": "dk-doner-box-media",
+"n": "Doner Box Média",
+"c": "Boxes",
+"d": "Caixa com carne de kebab e batatas fritas, tamanho médio.",
+"p": 5.5,
+"app": 6.33,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-doner-box-media.jpg"
+},
+{
+"id": "dk-doner-box-pequena",
+"n": "Doner Box Pequena",
+"c": "Boxes",
+"d": "Caixa com carne de kebab e batatas fritas, tamanho pequeno.",
+"p": 4,
+"app": 4.6,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-doner-box-pequena.jpg"
+},
+{
+"id": "dk-doner-kebab-box",
+"n": "Doner Kebab Box",
+"c": "Boxes",
+"d": "A caixa clássica com carne de kebab fatiada e batatas fritas.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-doner-kebab-box.jpg"
+},
+{
+"id": "dk-falafel-box",
+"n": "Falafel Box",
+"c": "Boxes",
+"d": "Falafels com batatas fritas na caixa. Opção vegetariana.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-falafel-box.jpg"
+},
+{
+"id": "dk-nuggets-box",
+"n": "Nuggets Box",
+"c": "Boxes",
+"d": "Nuggets de frango com batatas fritas na caixa.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-nuggets-box.jpg"
+},
+{
+"id": "dk-batatas",
+"n": "Batatas Fritas",
+"c": "Extras",
+"d": "Dose de batatas fritas.",
+"p": 2.5,
+"app": 2.88,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-batatas.jpg"
+},
+{
+"id": "dk-extra-carne",
+"n": "Extra Carne",
+"c": "Extras",
+"d": "Dose extra de carne de kebab.",
+"p": 1.5,
+"app": 1.73,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-extra-carne.jpg"
+},
+{
+"id": "dk-extra-falafel",
+"n": "Extra Falafel",
+"c": "Extras",
+"d": "Um falafel extra.",
+"p": 1,
+"app": 1.15,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-extra-falafel.jpg"
+},
+{
+"id": "dk-extra-queijo",
+"n": "Extra Queijo",
+"c": "Extras",
+"d": "Dose extra de queijo.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-extra-queijo.jpg"
+},
+{
+"id": "dk-pao",
+"n": "Pão",
+"c": "Extras",
+"d": "Pão pita ou lavash.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pao.jpg"
+},
+{
+"id": "dk-crispy-burger",
+"n": "Crispy Burger",
+"c": "Hambúrgueres",
+"d": "Hambúrguer de frango panado crocante com salada.",
+"p": 4.5,
+"app": 5.18,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-crispy-burger.jpg"
+},
+{
+"id": "dk-hamb-frango",
+"n": "Hambúrguer de Frango",
+"c": "Hambúrgueres",
+"d": "Hambúrguer de frango em pão com alface, tomate e molho.",
+"p": 5,
+"app": 5.75,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-hamb-frango.jpg"
+},
+{
+"id": "dk-hamb-vaca",
+"n": "Hambúrguer de Vaca",
+"c": "Hambúrgueres",
+"d": "Hambúrguer de carne de vaca com salada e molho.",
+"p": 5.5,
+"app": 6.33,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-hamb-vaca.jpg"
+},
+{
+"id": "dk-hamb-prato",
+"n": "Hambúrguer no Prato",
+"c": "Hambúrgueres",
+"d": "Hambúrguer sem pão no prato, com batatas fritas e salada.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-hamb-prato.jpg"
+},
+{
+"id": "dk-kapsalon-kejo",
+"n": "Kapsalon Kejo",
+"c": "Kapsalon",
+"d": "Kapsalon com muito queijo gratinado.",
+"p": 8.5,
+"app": 9.78,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-kapsalon-kejo.jpg"
+},
+{
+"id": "dk-kapsalon-mada",
+"n": "Kapsalon Mada",
+"c": "Kapsalon",
+"d": "Batatas fritas, carne de kebab, molho e queijo derretido, gratinados no forno.",
+"p": 8.5,
+"app": 9.78,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-kapsalon-mada.jpg"
+},
+{
+"id": "dk-kapsalon-maxi",
+"n": "Kapsalon Maxi",
+"c": "Kapsalon",
+"d": "Kapsalon com extra de queijo e carne, gratinado no forno.",
+"p": 8.5,
+"app": 9.78,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-kapsalon-maxi.jpg"
+},
+{
+"id": "dk-kapsalon-media",
+"n": "Maxi Kapsalon Média",
+"c": "Kapsalon",
+"d": "Kapsalon em tamanho médio.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-kapsalon-media.jpg"
+},
+{
+"id": "dk-crispy-durum",
+"n": "Crispy Chicken Durum",
+"c": "Kebabs e Durum",
+"d": "Tiras de frango panado crocante enroladas em pão com salada e molho.",
+"p": 6,
+"app": 6.9,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-crispy-durum.jpg"
+},
+{
+"id": "dk-doner-kebab",
+"n": "Doner Kebab",
+"c": "Kebabs e Durum",
+"d": "Pão pita recheado com carne de kebab, salada fresca e molho.",
+"p": 4.5,
+"app": 5.18,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-doner-kebab.jpg"
+},
+{
+"id": "dk-durum-falafel",
+"n": "Durum de Falafel",
+"c": "Kebabs e Durum",
+"d": "Bolinhos de grão-de-bico crocantes e vegetais em pão enrolado. Opção vegetariana.",
+"p": 5,
+"app": 5.75,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-durum-falafel.jpg"
+},
+{
+"id": "dk-durum-kebab",
+"n": "Durum Kebab",
+"c": "Kebabs e Durum",
+"d": "Pão lavash enrolado com carne de kebab, vegetais frescos e molho.",
+"p": 5,
+"app": 5.75,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-durum-kebab.jpg"
+},
+{
+"id": "dk-seekh-durum",
+"n": "Seekh Kebab Durum",
+"c": "Kebabs e Durum",
+"d": "Pão enrolado com espetada de carne picada bem temperada e salada.",
+"p": 6,
+"app": 6.9,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-seekh-durum.jpg"
+},
+{
+"id": "dk-menu-crispy-burger",
+"n": "Menu Crispy Burger",
+"c": "Menus Hambúrguer",
+"d": "Crispy Burger com batatas fritas e refrigerante 33 cl.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-crispy-burger.jpg"
+},
+{
+"id": "dk-menu-hamb-frango",
+"n": "Menu Hambúrguer de Frango",
+"c": "Menus Hambúrguer",
+"d": "Hambúrguer de Frango com batatas fritas e refrigerante 33 cl.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-hamb-frango.jpg"
+},
+{
+"id": "dk-menu-hamb-vaca",
+"n": "Menu Hambúrguer de Vaca",
+"c": "Menus Hambúrguer",
+"d": "Hambúrguer de Vaca com batatas fritas e refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-hamb-vaca.jpg"
+},
+{
+"id": "dk-menu-hamb-prato",
+"n": "Menu Hambúrguer no Prato",
+"c": "Menus Hambúrguer",
+"d": "Hambúrguer no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-hamb-prato.jpg"
+},
+{
+"id": "dk-menu-crispy-durum",
+"n": "Menu Crispy Chicken Durum",
+"c": "Menus Kebab e Durum",
+"d": "Crispy Chicken Durum com batatas fritas e refrigerante 33 cl.",
+"p": 7,
+"app": 8.05,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-crispy-durum.jpg"
+},
+{
+"id": "dk-menu-doner-kebab",
+"n": "Menu Doner Kebab",
+"c": "Menus Kebab e Durum",
+"d": "Doner Kebab com batatas fritas e refrigerante 33 cl.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-doner-kebab.jpg"
+},
+{
+"id": "dk-menu-durum-falafel",
+"n": "Menu Durum de Falafel",
+"c": "Menus Kebab e Durum",
+"d": "Durum de Falafel com batatas fritas e refrigerante 33 cl.",
+"p": 7,
+"app": 8.05,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-durum-falafel.jpg"
+},
+{
+"id": "dk-menu-durum-kebab",
+"n": "Menu Durum Kebab",
+"c": "Menus Kebab e Durum",
+"d": "Durum Kebab com batatas fritas e refrigerante 33 cl.",
+"p": 7,
+"app": 8.05,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-durum-kebab.jpg"
+},
+{
+"id": "dk-menu-seekh-durum",
+"n": "Menu Seekh Kebab Durum",
+"c": "Menus Kebab e Durum",
+"d": "Seekh Kebab Durum com batatas fritas e refrigerante 33 cl.",
+"p": 7,
+"app": 8.05,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-seekh-durum.jpg"
+},
+{
+"id": "dk-menu-prato-asas",
+"n": "Menu Asas de Frango no Prato",
+"c": "Menus Pratos",
+"d": "Asas de Frango no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-prato-asas.jpg"
+},
+{
+"id": "dk-menu-prato-falafel",
+"n": "Menu Falafel no Prato",
+"c": "Menus Pratos",
+"d": "Falafel no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-prato-falafel.jpg"
+},
+{
+"id": "dk-menu-prato-karpsi",
+"n": "Menu Karpsi no Prato",
+"c": "Menus Pratos",
+"d": "Karpsi no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-prato-karpsi.jpg"
+},
+{
+"id": "dk-menu-prato-kebab",
+"n": "Menu Kebab no Prato",
+"c": "Menus Pratos",
+"d": "Kebab no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-prato-kebab.jpg"
+},
+{
+"id": "dk-menu-prato-nuggets",
+"n": "Menu Nuggets no Prato",
+"c": "Menus Pratos",
+"d": "Nuggets no Prato com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-prato-nuggets.jpg"
+},
+{
+"id": "dk-menu-salada-frango",
+"n": "Menu Salada de Frango",
+"c": "Menus Pratos",
+"d": "Salada de Frango com refrigerante 33 cl.",
+"p": 7.5,
+"app": 8.63,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-menu-salada-frango.jpg"
+},
+{
+"id": "dk-molho-bbq",
+"n": "Molho Barbecue",
+"c": "Molhos",
+"d": "Molho barbecue.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-molho-bbq.jpg"
+},
+{
+"id": "dk-molho-alho",
+"n": "Molho de Alho",
+"c": "Molhos",
+"d": "Molho cremoso de alho.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-molho-alho.jpg"
+},
+{
+"id": "dk-molho-iogurte",
+"n": "Molho de Iogurte",
+"c": "Molhos",
+"d": "Molho suave de iogurte e ervas.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-molho-iogurte.jpg"
+},
+{
+"id": "dk-molho-picante",
+"n": "Molho Picante",
+"c": "Molhos",
+"d": "Molho da casa ligeiramente picante.",
+"p": 0.5,
+"app": 0.58,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-molho-picante.jpg"
+},
+{
+"id": "dk-pizza-arbje",
+"n": "Pizza Arbje",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, carne de kebab, cebola, alface e molho de iogurte.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-arbje.jpg"
+},
+{
+"id": "dk-pizza-atum",
+"n": "Pizza de Atum",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, atum, cebola e manjericão.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-atum.jpg"
+},
+{
+"id": "dk-pizza-bacon",
+"n": "Pizza de Bacon",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella e bacon.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-bacon.jpg"
+},
+{
+"id": "dk-pizza-cogumelos",
+"n": "Pizza de Cogumelos",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella e cogumelos.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-cogumelos.jpg"
+},
+{
+"id": "dk-pizza-fiambre",
+"n": "Pizza de Fiambre",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, fiambre, pimentos e azeitonas.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-fiambre.jpg"
+},
+{
+"id": "dk-pizza-frango",
+"n": "Pizza de Frango",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, frango, azeitonas e cebola.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-frango.jpg"
+},
+{
+"id": "dk-pizza-kebab",
+"n": "Pizza de Kebab",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, cebola, alface, carne de kebab e molho de iogurte.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-kebab.jpg"
+},
+{
+"id": "dk-pizza-pepperoni",
+"n": "Pizza de Pepperoni",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella e pepperoni.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-pepperoni.jpg"
+},
+{
+"id": "dk-pizza-salame",
+"n": "Pizza de Salame",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella e salame.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-salame.jpg"
+},
+{
+"id": "dk-pizza-margherita",
+"n": "Pizza Margherita",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella e orégãos.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-margherita.jpg"
+},
+{
+"id": "dk-pizza-turca",
+"n": "Pizza Turca",
+"c": "Pizzas",
+"d": "Massa fina estilo lahmacun com carne picada temperada.",
+"p": 6,
+"app": 6.9,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-turca.jpg"
+},
+{
+"id": "dk-pizza-vegetariana",
+"n": "Pizza Vegetariana",
+"c": "Pizzas",
+"d": "Tomate San Marzano, mozzarella, cebola, pimentos, beringela e curgete.",
+"p": 6.99,
+"app": 8.04,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-pizza-vegetariana.jpg"
+},
+{
+"id": "dk-prato-asas",
+"n": "Asas de Frango no Prato",
+"c": "Pratos",
+"d": "Asinhas de frango douradas com batatas fritas e salada.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-prato-asas.jpg"
+},
+{
+"id": "dk-prato-falafel",
+"n": "Falafel no Prato",
+"c": "Pratos",
+"d": "Falafels com batatas fritas e salada. Opção vegetariana.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-prato-falafel.jpg"
+},
+{
+"id": "dk-prato-karpsi",
+"n": "Karpsi no Prato",
+"c": "Pratos",
+"d": "Prato da casa com batatas fritas e salada.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-prato-karpsi.jpg"
+},
+{
+"id": "dk-prato-kebab",
+"n": "Kebab no Prato",
+"c": "Pratos",
+"d": "Carne de kebab no prato com batatas fritas e salada.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-prato-kebab.jpg"
+},
+{
+"id": "dk-prato-nuggets",
+"n": "Nuggets no Prato",
+"c": "Pratos",
+"d": "Nuggets de frango com batatas fritas e salada.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-prato-nuggets.jpg"
+},
+{
+"id": "dk-salada-frango",
+"n": "Salada de Frango",
+"c": "Pratos",
+"d": "Alface, tomate, milho e pedaços de frango.",
+"p": 6.5,
+"app": 7.48,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/restaurant-assets/donerkebab-guarda/produtos/dk-salada-frango.jpg"
+}
+]
