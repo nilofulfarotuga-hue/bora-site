@@ -51,9 +51,9 @@ T_={
 SEC=[('salmao','Sashimi e nigiri','Sashimi & nigiri','刺身和握寿司',['t01','t02','t04','t33','t03']),
 ('mistas','Caixas mistas','Mixed boxes','什锦寿司盒',['t22','t15','t12','t10','t16','t11','t14','t13','t06','t07','t08','t09','t17','t18','t23','t05']),
 ('fritos','Sushi frito','Fried sushi','炸寿司',['t19','t20','t21']),
-('quentes','Pratos quentes','Hot dishes','热食',['t36','t34','t35','t31','t26','t27','t28','t29','t30','t32','t24','t25'])]
+('quentes','Pratos quentes','Hot dishes','热食',['t36','t34','t35','t31','t26','t27','t24','t28','t29','t30','t32','t25'])]
 assert sorted(sum((s[4] for s in SEC),[]))==sorted(T_)
-NOPIC={'t03','t24','t25'}
+NOPIC={'t03','t25'}
 def A(en,zh): return f'data-en="{e(en,True)}" data-zh="{e(zh,True)}"'
 def T(pt,en,zh,tag='span',cls=''):
     return f'<{tag}{" class="+chr(34)+cls+chr(34) if cls else ""} {A(en,zh)}>{e(pt)}</{tag}>'
@@ -71,8 +71,8 @@ DR=[('Água Luso 500 ml','Luso water 500 ml','Luso 矿泉水 500 毫升','fuku-b
 menu+='<section class="sec" id="bebidas">'+T('Bebidas','Drinks','饮料','h3')+'<ul class="dk">'+''.join(f'<li>{T(a,b,c)}<b>{pr(M[i]["b"])}</b></li>' for a,b,c,i in DR)+'</ul></section>'
 n990=sum(1 for k in T_ if float(M['fuku-'+k]['b'])==8.5)
 APP='https://app.boraguarda.com/#/loja/fuku-sushi-guarda'
-ld={"@context":"https://schema.org","@type":"Restaurant","name":"Fuku Sushi","servesCuisine":["Sushi","Japanese"],"telephone":"+351271033276","address":{"@type":"PostalAddress","streetAddress":"Rua da Corredoura 90","postalCode":"6300-816","addressLocality":"Guarda","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":40.5510104,"longitude":-7.2446285}}
-t=open('tpl.html').read()
+ld={"@context":"https://schema.org","@type":"Restaurant","name":"Fuku Sushi","servesCuisine":["Sushi","Japanese"],"telephone":"+351271033276","address":{"@type":"PostalAddress","streetAddress":"Rua da Corredoura 90","postalCode":"6300-825","addressLocality":"Guarda","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":40.5510104,"longitude":-7.2446285}}
+t=open('tpl.html').read().replace('{{FILME}}',open('filme.js').read())
 for k,v in dict(MENU=menu,TABS=tabs,APP=APP,N990=str(n990),MIX=pr(M[MIX]['p']),LD=json.dumps(ld,ensure_ascii=False)).items(): t=t.replace('{{'+k+'}}',v)
 t=re.sub(r'\[\[(\w+)(?:\.([\w-]+))?\|(.*?)\|\|(.*?)\|\|(.*?)\]\]',lambda m:T(m[3],m[4],m[5],m[1],m[2] or ''),t)
 t=re.sub(r'@@(.*?)\|\|(.*?)@@',lambda m:A(m[1],m[2]),t)

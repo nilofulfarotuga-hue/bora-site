@@ -50,7 +50,7 @@ APP='https://app.boraguarda.com/#/loja/donerkebab-guarda'
 favs=''.join(f'<a class="fv" href="{APP}"><img src="assets/p/{k}.webp" alt="{e(by[k]["n"])}" width="560" height="560" loading="lazy"><span class="r">{T(by[k]["n"],EN[k][0],"strong")}<b>{pr(by[k]["p"])}</b></span></a>' for k in fav)
 tot=len(M)
 ld={"@context":"https://schema.org","@type":"Restaurant","name":"Doner Kebab & Pizza","servesCuisine":["Kebab","Pizza","Burgers"],"telephone":"+351920177542","address":{"@type":"PostalAddress","streetAddress":"Rua D. Miguel de Alarcão 43","postalCode":"6300-684","addressLocality":"Guarda","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":40.53744,"longitude":-7.26948},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:15","closes":"23:00"}}
-t=open('tpl.html').read()
+t=open('tpl.html').read().replace('{{FILME}}',open('filme.js').read())
 for k,v in dict(MENU=menu,TABS=tabs,FAVS=favs,APP=APP,TOT=str(tot),LD=json.dumps(ld,ensure_ascii=False)).items(): t=t.replace('{{'+k+'}}',v)
 t=re.sub(r'\[\[(\w+)(?:\.([\w-]+))?\|(.*?)\|\|(.*?)\]\]',lambda m:T(m[3],m[4],m[1],m[2] or ''),t)
 assert '{{' not in t and '[[' not in t
