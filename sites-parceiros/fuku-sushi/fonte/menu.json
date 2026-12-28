@@ -1,0 +1,502 @@
+[
+{
+"id": "fuku-b04",
+"n": "7Up 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/d7d82ea96a54cf5bf03204840e2ff9de71c0aa3f4f6ccf508f9b427e67b2b3b4"
+},
+{
+"id": "fuku-b01",
+"n": "Água das Pedras Limão 250ml",
+"c": "Bebidas",
+"d": "Água com gás sabor limão, 250 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/0bfbe0e46b2604e0f1ca1d46e6fec6b9b579c0b19dcea91c0c3b0e2b78d59d97"
+},
+{
+"id": "fuku-b10",
+"n": "Água Luso 500ml",
+"c": "Bebidas",
+"d": "Água sem gás, 500 ml.",
+"p": 1.85,
+"b": 1.85,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4a994e67852fde7e8e3674c6abc3baab9e8ea2094d1bf50b9f3f058659241c7d"
+},
+{
+"id": "fuku-b02",
+"n": "Coca-Cola Original 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.3,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/dc699d0d4ddc78e029f8ab65367dd214c86e86761fbeb9461a79ecbb145a6eb5"
+},
+{
+"id": "fuku-b03",
+"n": "Coca-Cola Sem Açúcar 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.3,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/83ccafc009faa20b96e92972dd0e2489f8f4574d841ec3aeff262ffcbacd6ce6"
+},
+{
+"id": "fuku-b12",
+"n": "Fanta Laranja 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": null
+},
+{
+"id": "fuku-b11",
+"n": "Guaraná Antarctica 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": null
+},
+{
+"id": "fuku-b07",
+"n": "Ice Tea Limão 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/cbe6ff45c4720ad7f0ec8915c13ecfffe3fb3140cafb2cc4c9937c673d263c36"
+},
+{
+"id": "fuku-b05",
+"n": "Ice Tea Manga 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/2f64c51bc5ed474c7119c2181f8a45043806b7db37e68a681fcb026489e6905a"
+},
+{
+"id": "fuku-b06",
+"n": "Ice Tea Pêssego 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/bd40a3ccfcd170667f0b24392206a4b421de87d84d462d43278296d66cfeb0f6"
+},
+{
+"id": "fuku-b09",
+"n": "Sumol Ananás 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4a879796b9cabf1365b4c7a42219ccea6f489957f01c67a47aef86ed7073ced0"
+},
+{
+"id": "fuku-b08",
+"n": "Sumol Laranja 330ml",
+"c": "Bebidas",
+"d": "Lata 330 ml.",
+"p": 2.2,
+"b": 2.2,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/a8f2f9d8b82f8852df4d15daca43d1e0a948d01059d43866ff7a91a195fd3dfd"
+},
+{
+"id": "4e25988d-4c43-42e6-8c59-75a8c2174b0a",
+"n": "Caixa Mix 36 peças",
+"c": "Caixas de Sushi",
+"d": "Caixa grande mista com 36 peças de sushi variado.",
+"p": 21.5,
+"b": null,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/ae7e02b16e529acfe1d46b748ff834ee8660aa5a4b1234bc61d23543d67e428d"
+},
+{
+"id": "fuku-t01",
+"n": "T1 Sashimi Salmão",
+"c": "Caixas de Sushi",
+"d": "25 peças de sashimi de salmão.",
+"p": 11.65,
+"b": 11.65,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4cc6c953c37389392d9111ac22d3c8f38fb71867b44d2502f8928bdb619ba386"
+},
+{
+"id": "fuku-t10",
+"n": "T10",
+"c": "Caixas de Sushi",
+"d": "4 peças de papel de arroz, 8 de uramaki de morango, 4 de hossomaki de manga e 4 de hossomaki de abacate.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/21547ff30f45d6bd46ad3f8483d372a745bd8177d3f3cd4c89f15bea2c271195"
+},
+{
+"id": "fuku-t11",
+"n": "T11",
+"c": "Caixas de Sushi",
+"d": "5 peças de futomaki, 4 de papel de ovo, 4 de Califórnia, 1 de gunkan de salmão e 4 de rainbow (Califórnia coberto com salmão) com cebola frita.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/tb-static.uber.com/c44fd1d7f8c727b0df73a1e3554aee2a53928559a6e5f97629d03fa368d1cd3d"
+},
+{
+"id": "fuku-t12",
+"n": "T12",
+"c": "Caixas de Sushi",
+"d": "4 peças de rainbow com cebola frita, 4 de uramaki de camarão, 4 de uramaki de morango e 4 de nigiri (salmão, atum, camarão e robalo).",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4789ef7557d0374458303df58aa695cf1828d690f474f047772deb1bd3bf065d"
+},
+{
+"id": "fuku-t13",
+"n": "T13",
+"c": "Caixas de Sushi",
+"d": "4 peças de Califórnia, 4 de uramaki de morango, 4 de papel de ovo, 4 de futomaki e 1 de gunkan de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/57eabc360e7141e8e6e4966f3b5b3a03e053c7e048f6c0d309fa9f79e3e6ad76"
+},
+{
+"id": "fuku-t14",
+"n": "T14",
+"c": "Caixas de Sushi",
+"d": "2 peças de nigiri de salmão, 2 de nigiri de robalo, 4 de papel de ovo, 4 de rainbow com cebola frita, 4 de Califórnia e 1 de gunkan de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/ae7e02b16e529acfe1d46b748ff834ee8660aa5a4b1234bc61d23543d67e428d"
+},
+{
+"id": "fuku-t15",
+"n": "T15",
+"c": "Caixas de Sushi",
+"d": "5 peças de sashimi de salmão, 4 de papel de ovo, 3 de gunkan de salmão, 4 de Califórnia com ovo de peixe e 4 de hossomaki de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/89255deb686a27be17d9738ada2897ecd1f293de80c330f01929d6354450a199"
+},
+{
+"id": "fuku-t16",
+"n": "T16",
+"c": "Caixas de Sushi",
+"d": "5 peças de rainbow (Califórnia coberto com salmão), 5 de gunkan de salmão e papel de ovo.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/18ef1dddbc80eed479694bfc64ee26112bc9de8ac19186d1959685376ab06252"
+},
+{
+"id": "fuku-t17",
+"n": "T17",
+"c": "Caixas de Sushi",
+"d": "8 peças de hossomaki de salmão, 4 de Califórnia e 2 de temaki de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/7c8ec67f61d69958defdaed83fa71d9959bb58dee8fc9e014c9f5cb5a0e6d549"
+},
+{
+"id": "fuku-t18",
+"n": "T18",
+"c": "Caixas de Sushi",
+"d": "4 peças de temaki de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/b237b4ca1fc9f5bf37472b1d812080e949ffc9ac6d35ac5bd91a069219173a97"
+},
+{
+"id": "fuku-t19",
+"n": "T19 Sushi Frito",
+"c": "Caixas de Sushi",
+"d": "8 peças de uramaki frito e 10 de futomaki frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/d642c4dbbcdc2ce8707f694e863c8bd9d4a36a900c0f716d5c4171a2e8f539cd"
+},
+{
+"id": "fuku-t02",
+"n": "T2 Sashimi Salmão, Atum e Peixe Branco",
+"c": "Caixas de Sushi",
+"d": "20 peças de sashimi misto (salmão, atum e peixe-branco).",
+"p": 11.65,
+"b": 11.65,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/77576737b29bb52d8c330463b17ab914ccf375d3c08e4d786e99dd54d54a2bf6"
+},
+{
+"id": "fuku-t20",
+"n": "T20 Sushi Frito",
+"c": "Caixas de Sushi",
+"d": "8 peças de hossomaki de salmão frito e 10 de futomaki frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/957da2e242e2f53389d0ef20fe524b3dcba155f828b7eb3015fdb5191fda8dd2"
+},
+{
+"id": "fuku-t21",
+"n": "T21 Sushi Frito",
+"c": "Caixas de Sushi",
+"d": "20 peças de futomaki frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/eac0b701a87c3359ea974d03933551ef26d64b93138d9e9c3948e2ecacab2191"
+},
+{
+"id": "fuku-t22",
+"n": "T22 Frio e Quente",
+"c": "Caixas de Sushi",
+"d": "2 peças de nigiri de salmão, 3 de gunkan de salmão, 4 de rainbow com cebola frita, 4 de Califórnia e 4 de uramaki de salmão frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/d136e1f9a1124d8b5a0abc9f2e277d6739afdb732045b76fcea5e6af02c56fa7"
+},
+{
+"id": "fuku-t23",
+"n": "T23 Maki, Urumaki e Nigiri",
+"c": "Caixas de Sushi",
+"d": "2 peças de nigiri de salmão, 2 de nigiri de salmão assado, 8 de hossomaki de salmão e 8 de hossomaki de camarão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/9c61996c06034f248e86b25817c0347b4a8bef08832d4b579828a0f5c14aae3a"
+},
+{
+"id": "fuku-t24",
+"n": "T24 Gyozas e Gambas",
+"c": "Caixas de Sushi",
+"d": "6 peças de gyoza e camarão panado.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/dc12beefd85ce3285b7c55acf6bff93afe7dbdadc24ce8ddcb8ccffe16f6dc4c"
+},
+{
+"id": "fuku-t25",
+"n": "T25 Crepes Legumes",
+"c": "Caixas de Sushi",
+"d": "12 peças de crepe de legumes.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/b91feea90713ad7e5a056a44fcc2431ed0cf0dfe6f3dcc035bdb489130f3219d"
+},
+{
+"id": "fuku-t26",
+"n": "T26 Crepes Misto",
+"c": "Caixas de Sushi",
+"d": "4 peças de crepe de camarão, 4 de camarão panado e 4 de crepe de legumes.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/5058ccf7406c11661458f83772bb7b370ef4bd89c608b2b5814eb65004b59be0"
+},
+{
+"id": "fuku-t27",
+"n": "T27 Misto",
+"c": "Caixas de Sushi",
+"d": "4 peças de camarão panado, 5 peças de bacon com camarão e frango frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4dbf01dbbcbdfa74d808aae170549cbcec41c8e4f104e04b50e7d0dd372a5fcb"
+},
+{
+"id": "fuku-t28",
+"n": "T28 Misto",
+"c": "Caixas de Sushi",
+"d": "5 peças de crepe de camarão, frango frito e 2 peças de espetada de camarão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/f3be8e3f6b4a688f09ca35bf1338ea26cf6cb1c73740a1c793612e994b4a00db"
+},
+{
+"id": "fuku-t29",
+"n": "T29 Misto",
+"c": "Caixas de Sushi",
+"d": "5 peças de bacon com camarão, 5 peças de crepe de camarão e frango frito.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/57cfe8fab21c89443a74fe34d114becb1441fee0b5f10ae38294119cbc10e2b1"
+},
+{
+"id": "fuku-t03",
+"n": "T3 Nigiri Salmão",
+"c": "Caixas de Sushi",
+"d": "Nigiri de salmão 6 peças e nigiri de salmão assado 6 peças.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/626d0e21d04b9ecd0ce25c864492e9af0b3520513a00ed75fe986b0e98ebd55e"
+},
+{
+"id": "fuku-t30",
+"n": "T30 Misto",
+"c": "Caixas de Sushi",
+"d": "6 peças de camarão panado e 6 peças de crepe de legumes.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/c43127841f9c6b4b908024824b766605dc771b0dfb0a63e477cfd1fec2d87383"
+},
+{
+"id": "fuku-t31",
+"n": "T31 Misto",
+"c": "Caixas de Sushi",
+"d": "Frango frito e massa.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/dd70334256336fb7ca7a133e317c95b95dd90d42410bfae8b794c6087bd15f30"
+},
+{
+"id": "fuku-t32",
+"n": "T32 Misto",
+"c": "Caixas de Sushi",
+"d": "6 peças de camarão panado, 3 peças de bola de sésamo e 3 peças de espetada de frango.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/3b2f57fe6651a352622c65cd2dbbc4aa08872e046a82b370916f13044ced2b60"
+},
+{
+"id": "fuku-t33",
+"n": "T33 Gunkan",
+"c": "Caixas de Sushi",
+"d": "6 peças de gunkan de salmão e 6 peças de gunkan de salmão assado.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/ff3f293dd7133ff7f5c7d5237ed2a57ff11f5c442ecdf8bed084de47992aee8a"
+},
+{
+"id": "fuku-t34",
+"n": "T34 Massa e Gambas",
+"c": "Caixas de Sushi",
+"d": "Massa com camarão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/312ddf28a807fbeb01dc730f5edf424de887493648390d0511b407d07bb6b091"
+},
+{
+"id": "fuku-t35",
+"n": "T35 Massa e Vaca",
+"c": "Caixas de Sushi",
+"d": "Massa com vitela.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/1e422bc63af46c05704744f8d13559405bfed6ebdd1ce7e96588e61d6070c22a"
+},
+{
+"id": "fuku-t36",
+"n": "T36 Teppan de Camarão",
+"c": "Caixas de Sushi",
+"d": "Teppan de camarão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/fc3ae8883177cedb1a5b045878bccab36b194e2f7e2b4eeb84acbc5f53b7a90b"
+},
+{
+"id": "fuku-t04",
+"n": "T4 Nigiri Misto",
+"c": "Caixas de Sushi",
+"d": "4 peças de nigiri de salmão, 2 de salmão assado, 4 de atum e 2 de robalo.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/b43897ec7d5cbaa39f6b7b7ccca5c074c747609343b48fb28f8850bd21899226"
+},
+{
+"id": "fuku-t05",
+"n": "T5 Hossomaki Salmão",
+"c": "Caixas de Sushi",
+"d": "24 peças de hossomaki de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/4ba819cd441a4136ff583e5bb5fbb469c6b7cced85af3a2083b0f2f72c366f62"
+},
+{
+"id": "fuku-t06",
+"n": "T6",
+"c": "Caixas de Sushi",
+"d": "8 peças de uramaki Califórnia, 8 de uramaki de morango e 2 de nigiri de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/a68d1158b040a9757649f5e448bd9bb00902569bb7bcca3523fa9eff42f9afdb"
+},
+{
+"id": "fuku-t07",
+"n": "T7",
+"c": "Caixas de Sushi",
+"d": "8 peças de hossomaki de salmão, 8 de hossomaki de morango e 2 de nigiri de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/0bd998517a969290709968f121fd9231236538e4ffd02e4cd70a4f5cb9d606d7"
+},
+{
+"id": "fuku-t08",
+"n": "T8",
+"c": "Caixas de Sushi",
+"d": "4 peças de papel de ovo, 2 de gunkan de salmão, 4 de Califórnia, 4 de hossomaki de salmão e 4 de hossomaki de camarão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/67a9417530c44b816f55205e5429aa48a9136e5e96eaaa63eca785426da94358"
+},
+{
+"id": "fuku-t09",
+"n": "T9",
+"c": "Caixas de Sushi",
+"d": "4 peças de futomaki, 4 de Califórnia, 3 de gunkan de salmão e 8 de hossomaki de salmão.",
+"p": 9.9,
+"b": 9.9,
+"av": true,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/6e0c00782e099aecac597ae52553c9d3e3769a48215059247f7f19ed5b80cb8c"
+},
+{
+"id": "premio-checkin-fuku",
+"n": "Prémio Bora Todo Dia: Menu de sushi T28 Misto",
+"c": "Prémio check-in",
+"d": "5 peças de crepe de camarão, frango frito e 2 peças de espetada de camarão.",
+"p": 0,
+"b": 9.9,
+"av": false,
+"u": "https://ojykpzwqrtusfeakzrna.supabase.co/storage/v1/object/public/product-images/espelho/glovo.dhmedia.io/f3be8e3f6b4a688f09ca35bf1338ea26cf6cb1c73740a1c793612e994b4a00db"
+}
+]
