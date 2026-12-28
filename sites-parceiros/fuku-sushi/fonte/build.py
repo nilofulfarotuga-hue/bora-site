@@ -4,6 +4,10 @@ from PIL import Image
 import cv2,numpy as np
 M={x['id']:x for x in json.load(open('src/menu.json'))}
 e=html.escape
+# Precos de balcao pelos taloes reais (nov-dez/2026): caixa 8,50, T2 10,00, Coca-Cola 2,30. T1 = T2 (mesmo escalao).
+for k in M:
+    if re.fullmatch(r'fuku-t\d+',k): M[k]['b']=10.0 if k in('fuku-t01','fuku-t02') else 8.5
+for k in('fuku-b02','fuku-b03'): M[k]['b']=2.3
 MIX='4e25988d-4c43-42e6-8c59-75a8c2174b0a'
 # id: (pt, en, zh, desc_en, desc_zh)
 T_={
@@ -65,7 +69,7 @@ for sid,pt,en,zh,ks in SEC:
 tabs+=f'<a href="#bebidas" {A("Drinks","饮料")}>Bebidas</a>'
 DR=[('Água Luso 500 ml','Luso water 500 ml','Luso 矿泉水 500 毫升','fuku-b10'),('Água das Pedras Limão 250 ml','Pedras sparkling lemon 250 ml','Pedras 柠檬气泡水 250 毫升','fuku-b01'),('Coca-Cola 330 ml','Coca-Cola 330 ml','可口可乐 330 毫升','fuku-b02'),('Coca-Cola Sem Açúcar 330 ml','Coca-Cola Zero 330 ml','无糖可口可乐 330 毫升','fuku-b03'),('7Up 330 ml','7Up 330 ml','七喜 330 毫升','fuku-b04'),('Fanta Laranja 330 ml','Fanta Orange 330 ml','芬达橙味 330 毫升','fuku-b12'),('Guaraná Antarctica 330 ml','Guaraná Antarctica 330 ml','瓜拉纳汽水 330 毫升','fuku-b11'),('Ice Tea Limão 330 ml','Lemon Ice Tea 330 ml','柠檬冰茶 330 毫升','fuku-b07'),('Ice Tea Manga 330 ml','Mango Ice Tea 330 ml','芒果冰茶 330 毫升','fuku-b05'),('Ice Tea Pêssego 330 ml','Peach Ice Tea 330 ml','桃子冰茶 330 毫升','fuku-b06'),('Sumol Ananás 330 ml','Sumol Pineapple 330 ml','Sumol 菠萝汽水 330 毫升','fuku-b09'),('Sumol Laranja 330 ml','Sumol Orange 330 ml','Sumol 橙味汽水 330 毫升','fuku-b08')]
 menu+='<section class="sec" id="bebidas">'+T('Bebidas','Drinks','饮料','h3')+'<ul class="dk">'+''.join(f'<li>{T(a,b,c)}<b>{pr(M[i]["b"])}</b></li>' for a,b,c,i in DR)+'</ul></section>'
-n990=sum(1 for k in T_ if float(M['fuku-'+k]['b'])==9.9)
+n990=sum(1 for k in T_ if float(M['fuku-'+k]['b'])==8.5)
 APP='https://app.boraguarda.com/#/loja/fuku-sushi-guarda'
 ld={"@context":"https://schema.org","@type":"Restaurant","name":"Fuku Sushi","servesCuisine":["Sushi","Japanese"],"telephone":"+351271033276","address":{"@type":"PostalAddress","streetAddress":"Rua da Corredoura 90","postalCode":"6300-816","addressLocality":"Guarda","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":40.5510104,"longitude":-7.2446285}}
 t=open('tpl.html').read()
