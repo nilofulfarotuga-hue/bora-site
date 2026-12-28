@@ -61,19 +61,19 @@ def pr(v): return f'{float(v):.2f}'.replace('.',',')+'\u00a0€'
 def box(k):
     x=M['fuku-'+k];n,en,zh,de,dz=T_[k];num='T'+str(int(k[1:]))
     im=f'<img src="assets/p/{k}.webp" alt="{e(n)}" width="400" height="400" loading="lazy">' if k not in NOPIC else ''
-    return f'<li class="{"" if im else "np"}">{im}<div><b class="n">{num}</b><b class="pr">{pr(x["b"])}</b>{T(n,en,zh,"h4")}{T(x["d"],de,dz,"p") if k not in ("t34","t35","t36","t31") else ""}</div></li>'
+    return f'<li class="{"" if im else "np"}">{im}<div><b class="n">{num}</b>{T(n,en,zh,"h4")}{T(x["d"],de,dz,"p") if k not in ("t34","t35","t36","t31") else ""}</div></li>'
 tabs=menu=''
 for sid,pt,en,zh,ks in SEC:
     tabs+=f'<a href="#{sid}" {A(en,zh)}>{pt}</a>'
     menu+=f'<section class="sec" id="{sid}">{T(pt,en,zh,"h3")}<ul>{"".join(map(box,ks))}</ul></section>'
 tabs+=f'<a href="#bebidas" {A("Drinks","饮料")}>Bebidas</a>'
 DR=[('Água Luso 500 ml','Luso water 500 ml','Luso 矿泉水 500 毫升','fuku-b10'),('Água das Pedras Limão 250 ml','Pedras sparkling lemon 250 ml','Pedras 柠檬气泡水 250 毫升','fuku-b01'),('Coca-Cola 330 ml','Coca-Cola 330 ml','可口可乐 330 毫升','fuku-b02'),('Coca-Cola Sem Açúcar 330 ml','Coca-Cola Zero 330 ml','无糖可口可乐 330 毫升','fuku-b03'),('7Up 330 ml','7Up 330 ml','七喜 330 毫升','fuku-b04'),('Fanta Laranja 330 ml','Fanta Orange 330 ml','芬达橙味 330 毫升','fuku-b12'),('Guaraná Antarctica 330 ml','Guaraná Antarctica 330 ml','瓜拉纳汽水 330 毫升','fuku-b11'),('Ice Tea Limão 330 ml','Lemon Ice Tea 330 ml','柠檬冰茶 330 毫升','fuku-b07'),('Ice Tea Manga 330 ml','Mango Ice Tea 330 ml','芒果冰茶 330 毫升','fuku-b05'),('Ice Tea Pêssego 330 ml','Peach Ice Tea 330 ml','桃子冰茶 330 毫升','fuku-b06'),('Sumol Ananás 330 ml','Sumol Pineapple 330 ml','Sumol 菠萝汽水 330 毫升','fuku-b09'),('Sumol Laranja 330 ml','Sumol Orange 330 ml','Sumol 橙味汽水 330 毫升','fuku-b08')]
-menu+='<section class="sec" id="bebidas">'+T('Bebidas','Drinks','饮料','h3')+'<ul class="dk">'+''.join(f'<li>{T(a,b,c)}<b>{pr(M[i]["b"])}</b></li>' for a,b,c,i in DR)+'</ul></section>'
+menu+='<section class="sec" id="bebidas">'+T('Bebidas','Drinks','饮料','h3')+'<ul class="dk">'+''.join(f'<li>{T(a,b,c)}</li>' for a,b,c,i in DR)+'</ul></section>'
 n990=sum(1 for k in T_ if float(M['fuku-'+k]['b'])==8.5)
 APP='https://app.boraguarda.com/#/loja/fuku-sushi-guarda'
 ld={"@context":"https://schema.org","@type":"Restaurant","name":"Fuku Sushi","servesCuisine":["Sushi","Japanese"],"telephone":"+351271033276","address":{"@type":"PostalAddress","streetAddress":"Rua da Corredoura 90","postalCode":"6300-825","addressLocality":"Guarda","addressCountry":"PT"},"geo":{"@type":"GeoCoordinates","latitude":40.5510104,"longitude":-7.2446285}}
 t=open('tpl.html').read().replace('{{FILME}}',open('filme.js').read())
-for k,v in dict(MENU=menu,TABS=tabs,APP=APP,N990=str(n990),MIX=pr(M[MIX]['p']),LD=json.dumps(ld,ensure_ascii=False)).items(): t=t.replace('{{'+k+'}}',v)
+for k,v in dict(MENU=menu,TABS=tabs,APP=APP,NT=str(len(T_)),MIX=pr(M[MIX]['p']),LD=json.dumps(ld,ensure_ascii=False)).items(): t=t.replace('{{'+k+'}}',v)
 t=re.sub(r'\[\[(\w+)(?:\.([\w-]+))?\|(.*?)\|\|(.*?)\|\|(.*?)\]\]',lambda m:T(m[3],m[4],m[5],m[1],m[2] or ''),t)
 t=re.sub(r'@@(.*?)\|\|(.*?)@@',lambda m:A(m[1],m[2]),t)
 assert '{{' not in t and '[[' not in t and '@@' not in t
