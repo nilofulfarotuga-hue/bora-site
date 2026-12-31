@@ -1,0 +1,145 @@
+/* Bora, 31/12/2026: "Tu ficas. O Bora vai."
+   Ideia: a noite fria da Guarda e a porta que se abre. O filme abre a página, a rua das montras vem a seguir. */
+.topo:not(.solido) .btn-laranja{box-shadow:none}
+.noite{position:relative;background:#07140E;color:#fff;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.noite .filme{position:absolute;inset:0 0 0 auto;width:54%;z-index:-1;background:#07140E url(filme-g.jpg) 50% 30%/cover}
+.noite video,.noite .plano{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transition:opacity .5s ease}
+.noite video.on,.noite .plano.on{opacity:1}
+.noite .filme::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07140E 0,rgba(7,20,14,.72) 14%,rgba(7,20,14,0) 40%),linear-gradient(0deg,rgba(7,20,14,.6),rgba(7,20,14,0) 26%),linear-gradient(180deg,rgba(7,20,14,.45),rgba(7,20,14,0) 18%)}
+.noite .wrap{width:100%;padding-top:110px;padding-bottom:64px}
+.noite .texto{max-width:600px}
+.noite h1{font-size:clamp(52px,7.4vw,112px);line-height:.92;letter-spacing:-.055em}
+.noite h1 span{display:block}
+.noite h1 .vai{color:#FDBA74}
+.noite .sub{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:rgba(255,255,255,.86);max-width:36ch;margin-top:26px}
+.noite .bemvindo{margin-top:20px}
+.noite .comandos{position:absolute;right:max(3vw,18px);bottom:26px;display:flex;gap:10px;align-items:center}
+.cmd{min-height:46px;border:0;border-radius:999px;background:rgba(7,20,14,.62);color:#fff;font-weight:700;font-size:15px;padding:0 18px;cursor:pointer;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.cmd.pausa{width:46px;padding:0;display:grid;place-items:center}
+.cmd.pausa svg{width:18px;height:18px}
+.cmd.pausa .i-pausa{display:none}.cmd.pausa.a .i-pausa{display:block}.cmd.pausa.a .i-toca{display:none}
+dialog.cinema{border:0;padding:0;background:#000;border-radius:18px;max-width:none;max-height:none;overflow:hidden;color:#fff}
+dialog.cinema::backdrop{background:rgba(3,10,7,.88)}
+dialog.cinema video{display:block;height:min(86vh,1100px);width:auto;max-width:94vw;aspect-ratio:9/16}
+dialog.cinema button{position:absolute;right:12px;top:12px;z-index:2}
+
+/* a rua das montras: placa e montra, porta sim, porta sim */
+.rua-cab{padding-bottom:clamp(28px,4vw,48px)}
+.rua-cab h2{font-size:clamp(36px,5.4vw,68px);letter-spacing:-.045em;line-height:1}
+.rua{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.montra{display:flex;flex-direction:column;text-decoration:none;color:#fff;background:var(--b)}
+.montra:nth-child(even){flex-direction:column-reverse}
+.montra>span{display:block;position:relative;aspect-ratio:4/3;overflow:hidden}
+.placa{background:var(--b)}
+.placa img{position:absolute;inset:0;margin:auto;width:56%;height:66%;object-fit:contain;transition:transform .5s var(--ease-out)}
+.foto img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease-out)}
+.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,14,10,.86) 0,rgba(6,14,10,.5) 28%,rgba(6,14,10,0) 58%)}
+.foto b{position:absolute;z-index:1;left:20px;right:20px;bottom:16px;font-size:clamp(17px,1.5vw,21px);line-height:1.15;letter-spacing:-.02em}
+.foto b small{display:block;font-weight:500;font-size:15px;letter-spacing:0;line-height:1.35;margin-top:4px;color:rgba(255,255,255,.9)}
+@media (hover:hover) and (pointer:fine){.montra:hover .foto img{transform:scale(1.05)}.montra:hover .placa img{transform:scale(1.06)}}
+.montra:focus-visible{outline-offset:-4px;border-radius:0}
+
+/* as outras lojas: a lista de compras */
+.vamos{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center}
+.vamos h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em;line-height:1}
+.vamos .lead{margin-top:18px}
+.vamos ol{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--linha)}
+.vamos li{padding:18px 0;border-bottom:1px solid var(--linha)}
+.vamos li b{display:block;font-size:20px;letter-spacing:-.02em}
+.vamos li span{color:var(--tinta-2)}
+.vamos .nota{margin-top:20px;max-width:58ch;font-size:15px}
+.lista{background:#fff;color:#1b231f;padding:34px clamp(20px,3vw,36px) 46px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:16px;line-height:1.5;transform:rotate(1.4deg);filter:drop-shadow(0 24px 34px rgba(16,32,26,.2));
+ --d:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--d) 100%}
+.lista-caixa{filter:drop-shadow(0 22px 30px rgba(16,32,26,.2))}
+.lista img{height:58px;width:auto;margin:0 auto 6px}
+.lista .t{text-align:center;padding-bottom:16px;border-bottom:2px dashed #b9c2bd}
+.lista h3{font:700 16px/1.3 inherit;font-family:inherit;margin:18px 0 6px;letter-spacing:0}
+.lista p{margin:0}
+.lista a{display:inline-block;padding:4px 0;margin-right:14px;text-decoration:none;border-bottom:1px solid #cfd6d2}
+@media (hover:hover){.lista a:hover{border-color:var(--verde);color:var(--verde-2)}}
+
+/* filmado cá */
+.cozinhas{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px}
+.coz{position:relative;min-height:clamp(420px,44vw,600px);border-radius:22px;overflow:hidden;color:#fff;background:#1d1a17;text-decoration:none;display:block}
+.coz video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.coz::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,9,5,.9) 0,rgba(14,9,5,.45) 34%,rgba(14,9,5,0) 62%)}
+.coz div{position:absolute;z-index:1;left:clamp(20px,3vw,36px);right:clamp(20px,3vw,36px);bottom:clamp(22px,3vw,34px)}
+.coz h3{font-size:clamp(26px,3vw,40px);letter-spacing:-.035em;line-height:1.04}
+.coz p{margin-top:8px;color:rgba(255,255,255,.88);max-width:44ch}
+.coz em{display:inline-block;margin-top:14px;font-style:normal;font-weight:700;border-bottom:2px solid var(--laranja);padding-bottom:2px}
+
+/* serviços */
+.fazer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.faz{border-radius:22px;padding:28px;text-decoration:none;background:var(--b);color:var(--tinta);display:flex;flex-direction:column;min-height:340px;transition:transform .3s var(--ease-out)}
+.faz img{width:112px;height:112px;border-radius:28px;margin-bottom:auto}
+.faz h3{font-size:clamp(24px,2.3vw,30px);letter-spacing:-.035em;margin-top:28px}
+.faz p{margin-top:8px;color:#34443c}
+.faz em{font-style:normal;font-weight:700;margin-top:14px;color:#0c5f2b}
+.mais-coisas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-top:1px solid var(--linha)}
+.mais-coisas a{display:flex;gap:14px;align-items:center;padding:20px 12px 20px 0;text-decoration:none;font-weight:700;letter-spacing:-.01em}
+.mais-coisas img{flex:none;width:52px;height:52px;border-radius:14px}
+@media (hover:hover) and (pointer:fine){.faz:hover{transform:translateY(-4px)}}
+
+/* experimenta */
+.prova{position:relative;color:#fff;background:var(--verde-fundo);overflow:hidden}
+.prova>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.prova .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
+.prova h2{font-size:clamp(36px,5vw,64px);letter-spacing:-.045em;line-height:1}
+.prova .lead{color:rgba(255,255,255,.88);margin-top:18px}
+.prova dl{margin:32px 0 0}
+.prova dt{font-weight:800;font-size:19px;letter-spacing:-.02em;padding-top:16px;border-top:1px solid rgba(255,255,255,.2)}
+.prova dd{margin:2px 0 16px;color:rgba(255,255,255,.82)}
+.prova .entrega-linha:empty,.item-txt span:empty{display:none}
+
+/* selos oficiais e livro de reclamações */
+.selos{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;position:relative}
+.selos img{height:48px;width:auto}
+.lre{display:inline-block;background:#fff;padding:6px 8px;border-radius:8px;line-height:0;margin-top:16px}
+.lre img{height:auto;background:none;padding:0;border-radius:0;width:140px}
+
+/* lojas (página) */
+.outras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.outras section{padding:28px 0;border-top:1px solid var(--linha)}
+.outras h3{display:flex;align-items:center;gap:14px;font-size:24px;letter-spacing:-.03em;margin-bottom:8px}
+.outras h3 img{width:44px;height:44px;border-radius:12px}
+.outras a{display:flex;justify-content:space-between;gap:12px;padding:12px 0;text-decoration:none;font-weight:600;font-size:18px;border-bottom:1px solid var(--linha)}
+.outras a:last-child{border:0}
+.outras a em{font-style:normal;font-weight:700;color:var(--verde-2);font-size:16px}
+
+@media (max-width:980px){
+ .noite{align-items:flex-end}
+ .noite .filme{width:100%;background-image:url(filme-p.jpg);background-position:50% 0}
+ .noite .filme::after{background:linear-gradient(0deg,#07140E 0,rgba(7,20,14,.93) 34%,rgba(7,20,14,.5) 56%,rgba(7,20,14,0) 78%),linear-gradient(180deg,rgba(7,20,14,.5),rgba(7,20,14,0) 16%)}
+ .noite video,.noite .plano{object-position:50% 0}
+ .noite .wrap{padding-top:44vh;padding-top:44svh;padding-bottom:28px}
+ .noite .texto{max-width:560px}
+ .noite .sub{margin-top:16px;max-width:none}
+ .noite .portas{margin-top:22px}
+ .noite .comandos{top:86px;bottom:auto}
+ .rua{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .montra:nth-child(even){flex-direction:column}
+ .montra:nth-child(4n+3),.montra:nth-child(4n+4){flex-direction:column}
+ .montra:nth-child(2n){flex-direction:column-reverse}
+ .vamos,.prova .wrap,.cozinhas{grid-template-columns:1fr}
+ .fazer{grid-template-columns:1fr}
+ .faz{min-height:0;display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:18px;padding:20px;align-items:start}
+ .faz img{width:84px;height:84px;border-radius:22px;grid-row:span 3}
+ .faz h3{margin-top:0}.faz p{margin-top:4px}.faz em{margin-top:8px}
+ .mais-coisas{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+ .noite .portas{grid-template-columns:1fr 1fr;gap:10px}
+ .noite .portas .btn{padding:0 10px;font-size:16px}
+ .noite .porta small{font-size:13px}
+ .montra>span{aspect-ratio:1/1}
+ .placa img{width:68%;height:64%}
+ .foto b{left:12px;right:12px;bottom:12px}
+ .foto b small{font-size:14px}
+ .outras{grid-template-columns:1fr}
+ .coz{min-height:440px}
+ .lista{transform:none}
+}
+@media (max-width:350px){.noite .portas{grid-template-columns:1fr}}
+
+.bemvindo .j{white-space:nowrap}
+@media (max-width:720px){.mais-coisas a{font-size:15px;gap:10px;padding:14px 8px 14px 0}.selos img{height:42px}.selos{gap:8px}}
